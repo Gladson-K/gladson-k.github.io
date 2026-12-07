@@ -1,0 +1,35 @@
+{
+  "slug": "frontierforge",
+  "repo": "Gladson-K/frontierforge",
+  "title": "FrontierForge",
+  "tagline": "CPU-only workbench for quantum, neuromorphic, photonic, CA, reversible, and reservoir-computing experiments.",
+  "domain": "Research & Simulation",
+  "scope": [
+    "Provides deterministic CLI demos for multiple frontier-computation models on CPU-only Python.",
+    "Includes quantum, neuromorphic, photonic, cellular automata, reversible, and reservoir engines.",
+    "Outputs reproducible JSON/console results for comparison and exploration."
+  ],
+  "useCases": [
+    "Explore alternative computing paradigms without special hardware.",
+    "Run quick algorithm demos for teaching or research notes.",
+    "Compare model behavior on synthetic tasks."
+  ],
+  "stack": [
+    "Python",
+    "CLI",
+    "NumPy-light/Pure Python"
+  ],
+  "demo": {
+    "type": "local",
+    "label": "CLI demo",
+    "command": "python -m frontierforge.cli quantum-demo",
+    "url": "https://github.com/Gladson-K/frontierforge",
+    "note": "Local CLI demos; no external services required."
+  },
+  "contribute": {
+    "goodFirst": "https://github.com/Gladson-K/frontierforge/issues",
+    "guide": "https://github.com/Gladson-K/frontierforge/blob/main/README.md"
+  },
+  "safetyTier": "standard",
+  "featured": false
+}

@@ -1,0 +1,35 @@
+{
+  "slug": "neat-open-hardware-challenge",
+  "repo": "Gladson-K/neat-open-hardware-challenge",
+  "title": "NEAT Open Hardware Challenge",
+  "tagline": "Forked challenge workspace for building a real-time brain-signal decoder under a 10 µW power budget.",
+  "domain": "Embedded & Edge",
+  "scope": [
+    "Tracks the NEAT open-hardware challenge focused on ultra-low-power neural decoding on constrained hardware.",
+    "Provides challenge context, constraints, and a base for experiment submissions and hardware-oriented exploration.",
+    "Forked upstream reference preserved for contribution and experimentation."
+  ],
+  "useCases": [
+    "Explore low-power neural decoding constraints.",
+    "Prototype algorithms for implant-class power budgets.",
+    "Contribute improvements back through fork/upstream workflow."
+  ],
+  "stack": [
+    "Hardware/ML challenge",
+    "Documentation",
+    "Open hardware"
+  ],
+  "demo": {
+    "type": "none",
+    "label": "Generated challenge preview",
+    "command": "git clone https://github.com/Gladson-K/neat-open-hardware-challenge.git",
+    "url": "https://github.com/Gladson-K/neat-open-hardware-challenge",
+    "note": "Forked challenge repo. No local runnable demo configured in this portfolio; follow upstream instructions."
+  },
+  "contribute": {
+    "goodFirst": "https://github.com/Gladson-K/neat-open-hardware-challenge/issues",
+    "guide": "https://github.com/Gladson-K/neat-open-hardware-challenge/blob/main/README.md"
+  },
+  "safetyTier": "standard",
+  "featured": false
+}

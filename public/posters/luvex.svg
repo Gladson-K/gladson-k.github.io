@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#162415"/><stop offset="100%" stop-color="#0b1214"/></linearGradient>
+    <linearGradient id="glow" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#a8e0a0" stop-opacity="0.55"/><stop offset="100%" stop-color="#a8e0a0" stop-opacity="0"/></linearGradient>
+    <pattern id="grid" x="0" y="0" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#9bb7b8" stroke-opacity="0.07"/>
+    </pattern>
+  </defs>
+  <rect width="960" height="540" fill="url(#bg)"/>
+  <rect width="960" height="540" fill="url(#grid)"/>
+  <ellipse cx="760" cy="120" rx="260" ry="160" fill="#a8e0a0" fill-opacity="0.10"/>
+  <ellipse cx="180" cy="470" rx="260" ry="160" fill="#a8e0a0" fill-opacity="0.06"/>
+  <rect x="28" y="28" width="904" height="484" rx="22" fill="none" stroke="#9bb7b8" stroke-opacity="0.18"/>
+  <rect x="28" y="28" width="904" height="86" rx="22" fill="#0d1719" fill-opacity="0.55"/>
+  <rect x="28" y="88" width="904" height="26" fill="#0d1719" fill-opacity="0.55"/>
+  <text x="60" y="72" font-size="20" fill="#ddf2d8" font-family="IBM Plex Mono, DejaVu Sans Mono, monospace" letter-spacing="2">GLADSON K. / ENGINEERING OBSERVATORY</text>
+  <text x="900" y="72" text-anchor="end" font-size="14" fill="#93a6a8" font-family="IBM Plex Mono, DejaVu Sans Mono, monospace">1/4 SCOPE</text>
+  <rect x="60" y="122" width="360" height="4" rx="2" fill="url(#glow)"/>
+  <text x="60" y="158" font-size="44" font-weight="700" fill="#f2f7f7" font-family="Space Grotesk, DejaVu Sans, Arial, sans-serif">Luvex</text>
+  <g transform="translate(70 176)"><rect x="0" y="-22" width="190" height="34" rx="17" fill="#a8e0a0" fill-opacity="0.12" stroke="#a8e0a0" stroke-opacity="0.45"/>
+      <text x="95" y="1" text-anchor="middle" font-size="14" fill="#ddf2d8" font-family="IBM Plex Mono, DejaVu Sans Mono, monospace" letter-spacing="1">SOFTWARE &amp;AMP; ML</text></g>
+<g transform="translate(280 176)"><rect x="0" y="-22" width="184" height="34" rx="17" fill="#a8e0a0" fill-opacity="0.12" stroke="#a8e0a0" stroke-opacity="0.45"/>
+      <text x="92" y="1" text-anchor="middle" font-size="14" fill="#ddf2d8" font-family="IBM Plex Mono, DejaVu Sans Mono, monospace" letter-spacing="1">JUPYTER NOTEBOOK</text></g>
+<g transform="translate(490 176)"><rect x="0" y="-22" width="190" height="34" rx="17" fill="#a8e0a0" fill-opacity="0.12" stroke="#a8e0a0" stroke-opacity="0.45"/>
+      <text x="95" y="1" text-anchor="middle" font-size="14" fill="#ddf2d8" font-family="IBM Plex Mono, DejaVu Sans Mono, monospace" letter-spacing="1">CLI/NOTEBOOK PREVIEW</text></g>
+  <g transform="translate(70 250)">
+      <circle cx="0" cy="-8" r="5" fill="#a8e0a0" opacity="0.9"/>
+      <text x="18" y="0" font-size="24" fill="#eef5f4" font-family="IBM Plex Sans, DejaVu Sans, Arial, sans-serif">Implements core machine-learning algorithms from scratch,</text>
+      <text x="18" y="28" font-size="24" fill="#aebcbc" font-family="IBM Plex Sans, DejaVu Sans, Arial, sans-serif">including regression and classification models.</text>
+    </g>
+<g transform="translate(70 324)">
+      <circle cx="0" cy="-8" r="5" fill="#a8e0a0" opacity="0.9"/>
+      <text x="18" y="0" font-size="24" fill="#eef5f4" font-family="IBM Plex Sans, DejaVu Sans, Arial, sans-serif">Provides a simple package structure for educational</text>
+      <text x="18" y="28" font-size="24" fill="#aebcbc" font-family="IBM Plex Sans, DejaVu Sans, Arial, sans-serif">experimentation and understanding algorithm mechanics.</text>
+    </g>
+<g transform="translate(70 398)">
+      <circle cx="0" cy="-8" r="5" fill="#a8e0a0" opacity="0.9"/>
+      <text x="18" y="0" font-size="24" fill="#eef5f4" font-family="IBM Plex Sans, DejaVu Sans, Arial, sans-serif">Focuses on readable implementations over framework-heavy</text>
+      <text x="18" y="28" font-size="24" fill="#aebcbc" font-family="IBM Plex Sans, DejaVu Sans, Arial, sans-serif">abstractions.</text>
+    </g>
+  <rect x="60" y="450" width="560" height="52" rx="10" fill="#081112" fill-opacity="0.8" stroke="#9bb7b8" stroke-opacity="0.16"/>
+  <text x="82" y="473" font-size="11" fill="#8ea2a4" font-family="IBM Plex Mono, DejaVu Sans Mono, monospace">REPO</text>
+  <text x="82" y="492" font-size="15" fill="#ddf2d8" font-family="IBM Plex Mono, DejaVu Sans Mono, monospace">Gladson-K/luvex</text>
+  <text x="650" y="470" font-size="11" fill="#8ea2a4" font-family="IBM Plex Mono, DejaVu Sans Mono, monospace">DEMO</text>
+  <text x="650" y="492" font-size="14" fill="#d7e4e4" font-family="IBM Plex Mono, DejaVu Sans Mono, monospace">pip install luvex</text>
+  <g transform="translate(690 496)"><circle cx="0" cy="0" r="7" fill="#a8e0a0" opacity="1"/><text x="0" y="24" text-anchor="middle" font-size="9" fill="#8fa1a3" font-family="IBM Plex Mono, DejaVu Sans Mono, monospace">SCOPE</text></g><g transform="translate(748 496)"><circle cx="0" cy="0" r="4" fill="#7f9496" opacity="0.55"/><text x="0" y="24" text-anchor="middle" font-size="9" fill="#8fa1a3" font-family="IBM Plex Mono, DejaVu Sans Mono, monospace">USE</text></g><g transform="translate(806 496)"><circle cx="0" cy="0" r="4" fill="#7f9496" opacity="0.55"/><text x="0" y="24" text-anchor="middle" font-size="9" fill="#8fa1a3" font-family="IBM Plex Mono, DejaVu Sans Mono, monospace">DEMO</text></g><g transform="translate(864 496)"><circle cx="0" cy="0" r="4" fill="#7f9496" opacity="0.55"/><text x="0" y="24" text-anchor="middle" font-size="9" fill="#8fa1a3" font-family="IBM Plex Mono, DejaVu Sans Mono, monospace">CONTRIBUTE</text></g>
+  <text x="60" y="502" font-size="11" fill="#7f9496" font-family="IBM Plex Mono, DejaVu Sans Mono, monospace">Python package implementing classic ML algorithms from scratch for learning an</text>
+</svg>

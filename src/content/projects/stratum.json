@@ -1,0 +1,38 @@
+{
+  "slug": "stratum",
+  "repo": "Gladson-K/Stratum",
+  "title": "Stratum",
+  "tagline": "AI-assisted system design workspace with diagram-as-code, critique agents, and queueing simulation.",
+  "domain": "Engineering Systems",
+  "scope": [
+    "Provides a shared canvas where architecture diagrams sync two-way with Mermaid/DSL representations.",
+    "Runs specialist critique agents and queueing-based latency/throughput/cost simulations for designs.",
+    "Supports real-time collaboration via Yjs and optional LLM-assisted generation/review in offline-safe modes."
+  ],
+  "useCases": [
+    "Draft and critique system architecture before implementation.",
+    "Estimate saturation, SLO risk, and cost for a proposed design.",
+    "Collaborate on architecture diagrams with live multi-user editing."
+  ],
+  "stack": [
+    "TypeScript",
+    "React",
+    "Node.js",
+    "Yjs",
+    "Vite",
+    "Docker"
+  ],
+  "demo": {
+    "type": "compose",
+    "label": "Real web app demo",
+    "command": "cd stratum-v1 && docker compose up --build",
+    "url": "http://localhost:8787",
+    "note": "Runs locally. LLM reviewer is optional; do not provide API keys in public demos."
+  },
+  "contribute": {
+    "goodFirst": "https://github.com/Gladson-K/Stratum/issues",
+    "guide": "https://github.com/Gladson-K/Stratum/blob/main/stratum-v1/README.md"
+  },
+  "safetyTier": "standard",
+  "featured": true
+}

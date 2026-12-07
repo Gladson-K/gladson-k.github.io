@@ -1,0 +1,39 @@
+{
+  "slug": "rantchit",
+  "repo": "Gladson-K/Rantchit",
+  "title": "Rantchit",
+  "tagline": "Ephemeral, zero-knowledge, end-to-end encrypted chat with one-time rooms and local AI URL-risk scoring.",
+  "domain": "Products & Interaction",
+  "scope": [
+    "Creates short-lived encrypted chat rooms where the server relays ciphertext and never sees plaintext.",
+    "Includes FastAPI backend, React frontend, Redis/Postgres services, and Caddy deployment profiles.",
+    "Adds local URL-risk scoring and safety controls without server-side plaintext inspection."
+  ],
+  "useCases": [
+    "Spin up a disposable private chat room.",
+    "Demonstrate zero-knowledge real-time messaging architecture.",
+    "Evaluate local-only safety signals for shared links."
+  ],
+  "stack": [
+    "Python",
+    "FastAPI",
+    "React",
+    "PostgreSQL",
+    "Redis",
+    "Caddy",
+    "Docker"
+  ],
+  "demo": {
+    "type": "compose",
+    "label": "Real web demo",
+    "command": "docker compose up -d --build",
+    "url": "http://localhost:8080",
+    "note": "Use dummy messages only. Do not share secrets or personal data in demo rooms."
+  },
+  "contribute": {
+    "goodFirst": "https://github.com/Gladson-K/Rantchit/issues",
+    "guide": "https://github.com/Gladson-K/Rantchit/blob/main/README.md"
+  },
+  "safetyTier": "privacy-sensitive",
+  "featured": true
+}

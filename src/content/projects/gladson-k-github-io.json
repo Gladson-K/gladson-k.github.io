@@ -1,0 +1,38 @@
+{
+  "slug": "gladson-k-github-io",
+  "repo": "Gladson-K/gladson-k.github.io",
+  "title": "Engineering Observatory Portfolio",
+  "tagline": "A living portfolio that auto-syncs starred GitHub projects into an interactive observatory with demos and contribution paths.",
+  "domain": "Products & Interaction",
+  "scope": [
+    "Aggregates all starred GitHub repositories and keeps the portfolio updated as new stars are added.",
+    "Presents each project with scope, use cases, demo media, run commands, and direct contribution links.",
+    "Provides a unique constellation-style GUI with searchable grid/table views for fast access."
+  ],
+  "useCases": [
+    "Showcase engineering work to collaborators and recruiters.",
+    "Discover any project quickly and jump to code, issues, or demos.",
+    "Onboard contributors with clear fork/PR paths and runnable commands."
+  ],
+  "stack": [
+    "HTML",
+    "TypeScript",
+    "React",
+    "Vite",
+    "GitHub API",
+    "Docker"
+  ],
+  "demo": {
+    "type": "web",
+    "label": "Live portfolio",
+    "command": "docker compose up --build",
+    "url": "https://gladson-k.github.io/",
+    "note": "Static site. Docker serves the production build via nginx on localhost:8080."
+  },
+  "contribute": {
+    "goodFirst": "https://github.com/Gladson-K/gladson-k.github.io/issues",
+    "guide": "https://github.com/Gladson-K/gladson-k.github.io/blob/main/CONTRIBUTING.md"
+  },
+  "safetyTier": "standard",
+  "featured": true
+}

@@ -1,0 +1,36 @@
+{
+  "slug": "hss-lss-separation",
+  "repo": "Gladson-K/HSS_LSS_SEPARATION",
+  "title": "Heart/Lung Sound Separation",
+  "tagline": "Experimental wavelet + deep-learning prototype for heart/lung sound separation; research-only and non-clinical.",
+  "domain": "Health & Bioscience",
+  "scope": [
+    "Prototypes wavelet-transform and deep-learning approaches for separating heart and lung sounds.",
+    "Contains experiment outputs and model exploration code for biomedical signal processing research.",
+    "Documents incomplete/experimental status and should not be used for diagnosis."
+  ],
+  "useCases": [
+    "Research audio source separation for auscultation signals.",
+    "Inspect experiment plots and prototype model behavior.",
+    "Serve as a baseline for safer future biomedical-audio experiments."
+  ],
+  "stack": [
+    "Python",
+    "Signal Processing",
+    "Deep Learning",
+    "Wavelets"
+  ],
+  "demo": {
+    "type": "none",
+    "label": "Generated research preview",
+    "command": "git clone https://github.com/Gladson-K/HSS_LSS_SEPARATION.git",
+    "url": "https://github.com/Gladson-K/HSS_LSS_SEPARATION",
+    "note": "No live demo. Research prototype only; not for medical diagnosis or clinical use. No health data included."
+  },
+  "contribute": {
+    "goodFirst": "https://github.com/Gladson-K/HSS_LSS_SEPARATION/issues",
+    "guide": "https://github.com/Gladson-K/HSS_LSS_SEPARATION/blob/main/README.md"
+  },
+  "safetyTier": "health-research",
+  "featured": false
+}

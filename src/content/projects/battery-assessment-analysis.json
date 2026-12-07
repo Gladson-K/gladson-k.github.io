@@ -1,0 +1,37 @@
+{
+  "slug": "battery-assessment-analysis",
+  "repo": "Gladson-K/Battery_Assessment_Analysis",
+  "title": "Battery Safety Platform",
+  "tagline": "STM32F4 battery/thermal safety reference design with deterministic fault handling and advisory ML paths.",
+  "domain": "Embedded & Edge",
+  "scope": [
+    "Implements deterministic battery/thermal safety control profiles for STM32F4 targets.",
+    "Includes host tests, firmware builds, NAS demo stack, telemetry ingestion, and dashboard/API components.",
+    "Keeps ML advisory-only while rule-based protection remains authoritative."
+  ],
+  "useCases": [
+    "Prototype battery-pack protection logic and telemetry.",
+    "Run host-side safety tests and firmware profile builds.",
+    "Evaluate advisory ML against deterministic safety rules."
+  ],
+  "stack": [
+    "C",
+    "STM32",
+    "Python",
+    "Docker",
+    "InfluxDB/Grafana"
+  ],
+  "demo": {
+    "type": "compose",
+    "label": "NAS demo (synthetic)",
+    "command": "./deploy.sh --profile demo",
+    "url": "http://localhost:3000",
+    "note": "Use only synthetic/demo data. Not a certified BMS or safety product."
+  },
+  "contribute": {
+    "goodFirst": "https://github.com/Gladson-K/Battery_Assessment_Analysis/issues",
+    "guide": "https://github.com/Gladson-K/Battery_Assessment_Analysis/blob/main/README.md"
+  },
+  "safetyTier": "safety-advisory",
+  "featured": true
+}

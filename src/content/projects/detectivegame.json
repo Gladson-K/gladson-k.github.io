@@ -1,0 +1,36 @@
+{
+  "slug": "detectivegame",
+  "repo": "Gladson-K/DetectiveGame",
+  "title": "Detective Game (MARKED)",
+  "tagline": "Open-source hidden-object detective game where each player gets a randomized case set across storylines.",
+  "domain": "Products & Interaction",
+  "scope": [
+    "Builds a Unity-based detective/hidden-object game with randomized case selection per playthrough.",
+    "Includes editor tooling, storyline data structures, and build scripts for multiple platforms.",
+    "Encourages community-created storylines and assets through branch-based contributions."
+  ],
+  "useCases": [
+    "Play or extend a narrative detective game.",
+    "Create new case storylines and hidden-object scenes.",
+    "Learn Unity project structure for a content-driven game."
+  ],
+  "stack": [
+    "Unity",
+    "C#",
+    "GameDev",
+    "Docker (dev)"
+  ],
+  "demo": {
+    "type": "none",
+    "label": "Generated game preview",
+    "command": "docker build -t detective-game-dev .",
+    "url": "https://github.com/Gladson-K/DetectiveGame",
+    "note": "No headless runtime demo; Unity Editor required for interactive play. Asset provenance must be respected."
+  },
+  "contribute": {
+    "goodFirst": "https://github.com/Gladson-K/DetectiveGame/issues",
+    "guide": "https://github.com/Gladson-K/DetectiveGame/blob/main/README.md"
+  },
+  "safetyTier": "standard",
+  "featured": false
+}

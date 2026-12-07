@@ -1,0 +1,43 @@
+name: Sync starred repos
+
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Sync GitHub stars and generate missing GIFs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_USER: Gladson-K
+        run: |
+          npm run sync:github
+          npm run gifs
+          npm run validate:data
+          npm run validate:gifs
+      - name: Create pull request
+        uses: peter-evans/create-pull-request@v6
+        with:
+          commit-message: "chore: sync starred repositories"
+          title: "chore: sync starred repositories"
+          body: |
+            Automated sync from GitHub starred repositories.
+            - Updates `src/data/github.json`
+            - Adds curated stub JSON for any newly starred repo
+            - Generates missing GIF/poster previews
+            Please review curated scope/use-cases before merging.
+          branch: chore/sync-starred-repos
+          delete-branch: true

@@ -1,0 +1,36 @@
+{
+  "slug": "rhs-dl-development",
+  "repo": "Gladson-K/RHS-DL-Development",
+  "title": "RHS-DL-Development",
+  "tagline": "Deep-learning framework for adaptive beamforming in Reconfigurable Holographic Surfaces with NAS research tracks.",
+  "domain": "Research & Simulation",
+  "scope": [
+    "Explores RHS adaptive beamforming with deep learning and holographic/near-field channel models.",
+    "Includes NAS recipes, baseline comparisons, plots, and reproducible simulation workflows.",
+    "Targets research comparison of learned beamformers against classical baselines."
+  ],
+  "useCases": [
+    "Run beamforming/NAS experiments on simulated wireless channels.",
+    "Compare learned models against MMSE/classical baselines.",
+    "Visualize beam patterns and training/search behavior."
+  ],
+  "stack": [
+    "Python",
+    "PyTorch",
+    "Simulation",
+    "Docker"
+  ],
+  "demo": {
+    "type": "local",
+    "label": "Plot/CLI preview",
+    "command": "make -f Makefile.halobeamgnnNet",
+    "url": "https://github.com/Gladson-K/RHS-DL-Development",
+    "note": "Research code; uses simulated data. Run heavy jobs only with resource awareness."
+  },
+  "contribute": {
+    "goodFirst": "https://github.com/Gladson-K/RHS-DL-Development/issues",
+    "guide": "https://github.com/Gladson-K/RHS-DL-Development/blob/main/README.md"
+  },
+  "safetyTier": "standard",
+  "featured": false
+}

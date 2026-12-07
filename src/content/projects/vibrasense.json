@@ -1,0 +1,39 @@
+{
+  "slug": "vibrasense",
+  "repo": "Gladson-K/vibrasense",
+  "title": "VibraSense",
+  "tagline": "Advisory machine-health monitoring kit for small industry with telemetry, dashboard, and safe model artefacts.",
+  "domain": "Embedded & Edge",
+  "scope": [
+    "Collects vibration/temperature telemetry from nodes and streams it through MQTT to a Flask gateway and dashboard.",
+    "Stores readings in SQLite and applies statistical baselines plus safe JSON model artefacts for anomaly indication.",
+    "Supports seeded-fault replay, Docker-based local testing, and firmware build checks for ESP-style nodes."
+  ],
+  "useCases": [
+    "Monitor pumps, mills, and motors for early vibration anomalies.",
+    "Replay seeded faults to validate alert behavior before field deployment.",
+    "Prototype an edge-to-dashboard industrial sensing pipeline."
+  ],
+  "stack": [
+    "Python",
+    "Flask",
+    "MQTT",
+    "SQLite",
+    "Docker",
+    "PlatformIO",
+    "ESP32"
+  ],
+  "demo": {
+    "type": "compose",
+    "label": "Real dashboard demo",
+    "command": "docker compose up -d mosquitto gateway",
+    "url": "http://127.0.0.1:5000",
+    "note": "Uses synthetic/seeded data only. Advisory monitoring; not a certified safety function."
+  },
+  "contribute": {
+    "goodFirst": "https://github.com/Gladson-K/vibrasense/issues",
+    "guide": "https://github.com/Gladson-K/vibrasense#contributing"
+  },
+  "safetyTier": "safety-advisory",
+  "featured": true
+}

@@ -1,0 +1,35 @@
+{
+  "slug": "luvex",
+  "repo": "Gladson-K/luvex",
+  "title": "Luvex",
+  "tagline": "Python package implementing classic ML algorithms from scratch for learning and experimentation.",
+  "domain": "Software & ML",
+  "scope": [
+    "Implements core machine-learning algorithms from scratch, including regression and classification models.",
+    "Provides a simple package structure for educational experimentation and understanding algorithm mechanics.",
+    "Focuses on readable implementations over framework-heavy abstractions."
+  ],
+  "useCases": [
+    "Learn how classic ML algorithms work internally.",
+    "Prototype simple models without heavy ML frameworks.",
+    "Use as a teaching/reference package for ML basics."
+  ],
+  "stack": [
+    "Python",
+    "NumPy",
+    "Machine Learning"
+  ],
+  "demo": {
+    "type": "local",
+    "label": "CLI/Notebook preview",
+    "command": "pip install luvex",
+    "url": "https://github.com/Gladson-K/luvex",
+    "note": "Educational library; validate before production use."
+  },
+  "contribute": {
+    "goodFirst": "https://github.com/Gladson-K/luvex/issues",
+    "guide": "https://github.com/Gladson-K/luvex/blob/main/README.md"
+  },
+  "safetyTier": "standard",
+  "featured": false
+}

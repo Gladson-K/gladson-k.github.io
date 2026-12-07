@@ -1,0 +1,38 @@
+{
+  "slug": "productmesh",
+  "repo": "Gladson-K/productmesh",
+  "title": "ProductMesh",
+  "tagline": "Local-first product lifecycle integrity workspace linking requirements, interfaces, SBOMs, evidence, and policy.",
+  "domain": "Engineering Systems",
+  "scope": [
+    "Connects requirements, software, firmware, hardware interfaces, SBOMs, verification evidence, and release policy.",
+    "Audits product workspaces/manifests for mismatches and missing evidence through CLI and local web UI.",
+    "Supports SBOM ingestion, OpenAPI contract comparison, ONNX inspection, and local workspace history."
+  ],
+  "useCases": [
+    "Run release-readiness integrity checks for connected products.",
+    "Trace requirement-to-evidence coverage across hardware/software boundaries.",
+    "Compare contracts and SBOMs before shipping."
+  ],
+  "stack": [
+    "Python",
+    "Local web UI",
+    "SBOM",
+    "OpenAPI",
+    "ONNX",
+    "CLI"
+  ],
+  "demo": {
+    "type": "local",
+    "label": "Local web demo",
+    "command": "python -m productmesh.cli serve",
+    "url": "http://127.0.0.1:8080",
+    "note": "Run locally with example workspaces. Treat untrusted manifests as hostile input."
+  },
+  "contribute": {
+    "goodFirst": "https://github.com/Gladson-K/productmesh/issues",
+    "guide": "https://github.com/Gladson-K/productmesh/blob/main/CONTRIBUTING.md"
+  },
+  "safetyTier": "standard",
+  "featured": true
+}

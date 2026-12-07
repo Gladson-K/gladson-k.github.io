@@ -1,0 +1,129 @@
+{
+  "productmesh": {
+    "url": "http://127.0.0.1:8080",
+    "viewport": {
+      "width": 1360,
+      "height": 768
+    },
+    "initialWait": 1500,
+    "actions": [
+      {
+        "type": "wait",
+        "ms": 1000
+      }
+    ],
+    "frames": 20,
+    "frameDelay": 350,
+    "gifDelay": 140,
+    "scrollDuringCapture": 80,
+    "note": "Run: cd /mnt/d/Workspace_Glad/Projects/productmesh && .venv/bin/python -m productmesh.cli serve --port 8080"
+  },
+  "stratum": {
+    "url": "http://127.0.0.1:8787",
+    "viewport": {
+      "width": 1360,
+      "height": 768
+    },
+    "initialWait": 2000,
+    "actions": [
+      {
+        "type": "wait",
+        "ms": 1000
+      }
+    ],
+    "frames": 20,
+    "frameDelay": 350,
+    "gifDelay": 140,
+    "note": "Run stratum-v1 docker compose up --build"
+  },
+  "quantsentinel": {
+    "url": "http://127.0.0.1:8080",
+    "viewport": {
+      "width": 1360,
+      "height": 768
+    },
+    "initialWait": 1500,
+    "actions": [
+      {
+        "type": "wait",
+        "ms": 1000
+      }
+    ],
+    "frames": 20,
+    "frameDelay": 350,
+    "gifDelay": 140,
+    "note": "Run docker compose run --rm web"
+  },
+  "rantchit": {
+    "url": "http://127.0.0.1:8080",
+    "viewport": {
+      "width": 1360,
+      "height": 768
+    },
+    "initialWait": 1500,
+    "actions": [
+      {
+        "type": "wait",
+        "ms": 1000
+      }
+    ],
+    "frames": 18,
+    "frameDelay": 350,
+    "gifDelay": 140,
+    "note": "Run docker compose up -d --build; use dummy messages only"
+  },
+  "vibrasense": {
+    "url": "http://127.0.0.1:5000",
+    "viewport": {
+      "width": 1360,
+      "height": 768
+    },
+    "initialWait": 1500,
+    "actions": [
+      {
+        "type": "wait",
+        "ms": 1000
+      }
+    ],
+    "frames": 18,
+    "frameDelay": 350,
+    "gifDelay": 140,
+    "note": "Run docker compose up -d mosquitto gateway"
+  },
+  "vibeguard": {
+    "url": "http://127.0.0.1:18000",
+    "viewport": {
+      "width": 1360,
+      "height": 768
+    },
+    "initialWait": 1500,
+    "actions": [
+      {
+        "type": "wait",
+        "ms": 1000
+      }
+    ],
+    "frames": 18,
+    "frameDelay": 350,
+    "gifDelay": 140,
+    "note": "Run make up"
+  },
+  "meridian-cascade": {
+    "url": "http://127.0.0.1:8080",
+    "viewport": {
+      "width": 1360,
+      "height": 768
+    },
+    "initialWait": 2000,
+    "actions": [
+      {
+        "type": "wait",
+        "ms": 1000
+      }
+    ],
+    "frames": 20,
+    "frameDelay": 350,
+    "gifDelay": 140,
+    "note": "Run: npm ci && npm run dev. Capture synthetic/model data only; do not attach live facility or personal data."
+  }
+}

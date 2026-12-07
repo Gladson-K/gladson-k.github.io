@@ -1,0 +1,36 @@
+{
+  "slug": "quantsentinel",
+  "repo": "Gladson-K/QuantSentinel",
+  "title": "QuantSentinel",
+  "tagline": "Decision-graph workspace that detects conflicts, supersession, dependencies, and staleness across decisions.",
+  "domain": "Engineering Systems",
+  "scope": [
+    "Models organizational decisions as a graph with rationale, assumptions, and dependency links.",
+    "Detects conflicting, repeated, stale, or superseded decisions through versioned V1-V5 implementations.",
+    "Includes CLI and web surfaces with Dockerized tests and example fixtures."
+  ],
+  "useCases": [
+    "Track engineering/product decisions and their downstream impact.",
+    "Prevent decision amnesia in fast-moving teams.",
+    "Audit decision quality and staleness before major releases."
+  ],
+  "stack": [
+    "Python",
+    "Docker",
+    "Graph modeling",
+    "CLI/Web"
+  ],
+  "demo": {
+    "type": "compose",
+    "label": "Web + test demo",
+    "command": "docker compose run --rm test && docker compose run --rm web",
+    "url": "http://localhost:8080",
+    "note": "Use bundled fixtures only. No confidential decision data."
+  },
+  "contribute": {
+    "goodFirst": "https://github.com/Gladson-K/QuantSentinel/issues",
+    "guide": "https://github.com/Gladson-K/QuantSentinel/blob/main/README.md"
+  },
+  "safetyTier": "standard",
+  "featured": true
+}

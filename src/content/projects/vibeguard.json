@@ -1,0 +1,38 @@
+{
+  "slug": "vibeguard",
+  "repo": "Gladson-K/vibeguard",
+  "title": "VibeGuard",
+  "tagline": "Edge vibration anomaly monitor for workshops using ESP32-S3 firmware, FastAPI gateway, and TinyML.",
+  "domain": "Embedded & Edge",
+  "scope": [
+    "Runs a FastAPI gateway with MQTT ingestion for edge vibration nodes and a live dashboard.",
+    "Includes TinyML autoencoder artifacts and end-to-end V1/V2 test suites via Docker/Make targets.",
+    "Supports hardware and simulation paths for workshop pump/motor monitoring."
+  ],
+  "useCases": [
+    "Detect abnormal vibration patterns in small workshop machines.",
+    "Evaluate TinyML anomaly models on edge telemetry.",
+    "Demonstrate an end-to-end sensor-to-dashboard monitoring stack."
+  ],
+  "stack": [
+    "Python",
+    "FastAPI",
+    "MQTT",
+    "TinyML",
+    "ESP32-S3",
+    "Docker"
+  ],
+  "demo": {
+    "type": "compose",
+    "label": "Gateway dashboard demo",
+    "command": "make up",
+    "url": "http://localhost:18000",
+    "note": "Use synthetic/simulated node data. Advisory only; no certified safety claim."
+  },
+  "contribute": {
+    "goodFirst": "https://github.com/Gladson-K/vibeguard/issues",
+    "guide": "https://github.com/Gladson-K/vibeguard/blob/main/README.md"
+  },
+  "safetyTier": "safety-advisory",
+  "featured": true
+}

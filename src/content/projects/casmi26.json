@@ -1,0 +1,36 @@
+{
+  "slug": "casmi26",
+  "repo": "Gladson-K/CASMI26",
+  "title": "CASMI26",
+  "tagline": "CPU-first metabolomics workspace for public assets, retrieval baselines, and resumable Optuna architecture search.",
+  "domain": "Health & Bioscience",
+  "scope": [
+    "Bootstraps public CASMI/metabolomics assets and provides CPU-first retrieval and model-search workflows.",
+    "Includes resumable Optuna architecture search and baseline submission generation scripts.",
+    "Focuses on reproducible, inspectable pipelines for molecular identification experiments."
+  ],
+  "useCases": [
+    "Run CPU-friendly metabolomics baselines.",
+    "Search model/training configurations with Optuna.",
+    "Prepare CASMI submission artifacts from public data."
+  ],
+  "stack": [
+    "Python",
+    "Optuna",
+    "Metabolomics",
+    "CLI"
+  ],
+  "demo": {
+    "type": "local",
+    "label": "CLI preview",
+    "command": "python -m src.cli bootstrap --help",
+    "url": "https://github.com/Gladson-K/CASMI26",
+    "note": "Uses public datasets/assets only. Large downloads are optional and user-approved."
+  },
+  "contribute": {
+    "goodFirst": "https://github.com/Gladson-K/CASMI26/issues",
+    "guide": "https://github.com/Gladson-K/CASMI26/blob/main/README.md"
+  },
+  "safetyTier": "standard",
+  "featured": false
+}

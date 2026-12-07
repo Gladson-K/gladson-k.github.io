@@ -1,0 +1,36 @@
+{
+  "slug": "spechemobot",
+  "repo": "Gladson-K/Spechemobot",
+  "title": "Spechemobot",
+  "tagline": "ROS 2 and simulation workspace for chemical-process robotics with reproducible Docker deployment artifacts.",
+  "domain": "Embedded & Edge",
+  "scope": [
+    "Packages ROS 2 robotics components and simulation assets for a chemistry-oriented robot workflow.",
+    "Provides Docker deployment artifacts and third-party component structure for reproducible bring-up.",
+    "Targets simulation-first validation before any physical actuation."
+  ],
+  "useCases": [
+    "Reproduce a ROS 2 robot simulation environment.",
+    "Experiment with robot behaviors in a controlled sim.",
+    "Package robotics dependencies for consistent deployment."
+  ],
+  "stack": [
+    "ROS 2",
+    "Docker",
+    "Python/C++ ecosystem",
+    "Simulation"
+  ],
+  "demo": {
+    "type": "docs",
+    "label": "Sim/bring-up preview",
+    "command": "docker compose -f deployment/docker-v3/docker-compose.prod.yml config",
+    "url": "https://github.com/Gladson-K/Spechemobot",
+    "note": "Simulation-first. Do not run on physical hardware without safety interlocks and review."
+  },
+  "contribute": {
+    "goodFirst": "https://github.com/Gladson-K/Spechemobot/issues",
+    "guide": "https://github.com/Gladson-K/Spechemobot/blob/main/README.md"
+  },
+  "safetyTier": "safety-advisory",
+  "featured": false
+}

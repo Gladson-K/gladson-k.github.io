@@ -1,0 +1,38 @@
+{
+  "slug": "meridian-cascade",
+  "repo": "Gladson-K/meridian-cascade",
+  "title": "Meridian Cascade Kit",
+  "tagline": "Hardware-plus-console kit for cleanroom pressure cascades, airlocks, culture rooms, and high-care facilities.",
+  "domain": "Engineering Systems",
+  "scope": [
+    "Models a cleanroom pressure cascade with differential-pressure nodes, airlock sequencing, and fail-safe inhibit behavior.",
+    "Pairs the MCK-1 bill of materials and commissioning checklist with a local demonstration console, lab view, ledger, and roadmap.",
+    "Tracks shift records, acknowledgements, bypasses, and evidence state on-device against a deterministic synthetic plant model."
+  ],
+  "useCases": [
+    "Demonstrate pressure-cascade and airlock interlock logic for culture rooms, Grade C suites, and high-care food lines.",
+    "Review commissioning and shift-ledger workflows before connecting real gateway hardware.",
+    "Use as a teaching or simulation console for pressure differentials, bypasses, and alarm acknowledgement behavior."
+  ],
+  "stack": [
+    "TypeScript",
+    "React",
+    "TanStack Router",
+    "Vite",
+    "PGlite",
+    "Zod"
+  ],
+  "demo": {
+    "type": "local",
+    "label": "Local console demo",
+    "command": "npm ci && npm run dev",
+    "url": "http://127.0.0.1:8080",
+    "note": "Uses a deterministic synthetic plant model and local records in V1-V4. Not a validated Part 11 / Annex 11 system and not for live cleanroom control."
+  },
+  "contribute": {
+    "goodFirst": "https://github.com/Gladson-K/meridian-cascade/issues",
+    "guide": "https://github.com/Gladson-K/meridian-cascade/blob/main/AGENTS.md"
+  },
+  "safetyTier": "safety-advisory",
+  "featured": false
+}
