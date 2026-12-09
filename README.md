@@ -45,6 +45,31 @@ npm run validate:data
 
 `sync:github` fetches starred repos and auto-creates a curated stub in `src/content/projects/` for any new starred repo. The scheduled GitHub Action also opens a PR with updates.
 
+## Local repository consoles
+
+Every scaffolded repository now ships a read-only console under its own `gui/`
+folder: a FastAPI backend plus a static dashboard for browsing docs and files.
+The site's **Consoles** section lists them with ports and copy-ready commands.
+
+```bash
+cd <repo>
+docker compose -f gui/docker-compose.yml up --build -d
+# open http://127.0.0.1:<port> (see src/data/consoles.json)
+docker compose -f gui/docker-compose.yml down
+```
+
+The repository is mounted read-only; the console never executes repo code.
+
+## Screenshots
+
+```bash
+npm run build
+npm run screenshot   # writes docs/screenshots/*.png via Playwright
+```
+
+Captures the dark and light observatory, the consoles section, and a project
+modal. CI runs the same script and uploads the images as an artifact.
+
 ## Real demo GIF capture
 
 For a running local app:

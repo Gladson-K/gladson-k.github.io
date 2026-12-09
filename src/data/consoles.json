@@ -1,0 +1,20 @@
+[
+  { "repo": "DetectiveGame", "name": "DetectiveGame", "port": 18101, "stack": "Unity · C# · Docker" },
+  { "repo": "HeartLungSound_NAS_Separation", "name": "HeartLungSound NAS", "port": 18102, "stack": "Python · PyTorch · NAS" },
+  { "repo": "Heart_Lung_Sound_Separation_SIG", "name": "HSS/LSS Separation SIG", "port": 18103, "stack": "Python · Signal · Research" },
+  { "repo": "Meridian_Cascade_WP", "name": "Meridian Cascade", "port": 18104, "stack": "React · TypeScript · Vite" },
+  { "repo": "QuantSentinel", "name": "DecisionGraph / QuantSentinel", "port": 18105, "stack": "Python · Docker · Web" },
+  { "repo": "RHS-DL-Development", "name": "RHS-DL-Development", "port": 18106, "stack": "Python · PyTorch · NAS" },
+  { "repo": "Rantchit", "name": "Rantchit", "port": 18107, "stack": "Node · React · WebRTC" },
+  { "repo": "Spechemobot", "name": "Spechemobot", "port": 18108, "stack": "ROS2 · Python · Robotics" },
+  { "repo": "batteryproject", "name": "Battery Safety Platform", "port": 18109, "stack": "C · STM32 · Python" },
+  { "repo": "casmi26_upgrade", "name": "CASMI26 Upgrade", "port": 18110, "stack": "Python · ML · Cheminformatics" },
+  { "repo": "cricket07-micky-source", "name": "Cricket07", "port": 18111, "stack": "C++ · Engine · Docker" },
+  { "repo": "frontierforge", "name": "FrontierForge", "port": 18112, "stack": "Python · Simulation" },
+  { "repo": "neat-open-hardware-challenge", "name": "NEAT Open Hardware Challenge", "port": 18113, "stack": "Verilog · Python · Hardware" },
+  { "repo": "palimpsest", "name": "Palimpsest", "port": 18114, "stack": "Python · CLI · Integrity" },
+  { "repo": "productmesh", "name": "ProductMesh", "port": 18115, "stack": "Python · Docker · Web" },
+  { "repo": "stratum_dev", "name": "Stratum", "port": 18116, "stack": "Node · Docker · Web" },
+  { "repo": "vibeguard", "name": "VibeGuard", "port": 18117, "stack": "Python · Node · Edge" },
+  { "repo": "vibrasense", "name": "VibraSense", "port": 18118, "stack": "Python · Firmware · Docker" }
+]

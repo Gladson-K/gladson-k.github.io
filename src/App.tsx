@@ -1,9 +1,12 @@
 import { useEffect, useMemo, useState } from 'react';
 import { projects, githubMeta, domains as allDomains, languages as allLanguages } from './lib/projects';
+import consolesData from './data/consoles.json';
 import type { Project } from './lib/types';
 
 type View = 'observatory' | 'grid' | 'timeline' | 'table';
 type Sort = 'featured' | 'updated' | 'stars' | 'name';
+type Console = { repo: string; name: string; port: number; stack: string };
+const consoles = consolesData as Console[];
 const DOMAIN_COLORS: Record<string, string> = {
   'Embedded & Edge': '#7dd3c7',
   'Engineering Systems': '#9bc7ff',
@@ -120,6 +123,7 @@ export default function App() {
             <a href="#projects" className={view==='grid'?'active':''} onClick={() => setView('grid')}>Projects</a>
             <a href="#timeline" className={view==='timeline'?'active':''} onClick={() => setView('timeline')}>Timeline</a>
             <a href="#index" className={view==='table'?'active':''} onClick={() => setView('table')}>Index</a>
+            <a href="#consoles" onClick={(e) => { e.preventDefault(); document.getElementById('consoles')?.scrollIntoView({behavior:'smooth'}); }}>Consoles</a>
             <a href="https://github.com/Gladson-K" target="_blank" rel="noreferrer">GitHub ↗</a>
           </nav>
           <div className="top-actions">
@@ -282,6 +286,38 @@ export default function App() {
               {filtered.map(p => <ProjectCard key={p.slug} project={p} active={active?.slug === p.slug} onOpen={open} />)}
             </div>
           )}
+        </section>
+
+        <section id="consoles" className="consoles-band" aria-label="Local repository consoles">
+          <div className="section-head" style={{marginTop:0}}>
+            <div>
+              <div className="eyebrow">Read-only developer consoles</div>
+              <h2>Run a project console locally</h2>
+              <p>Each repository ships a Dockerized FastAPI backend plus a static dashboard for browsing docs and files. Local only — nothing is deployed.</p>
+            </div>
+            <span className="pill"><strong>{consoles.length}</strong> consoles</span>
+          </div>
+          <div className="console-grid">
+            {consoles.map((c) => {
+              const command = `cd ${c.repo} && docker compose -f gui/docker-compose.yml up --build -d`;
+              return (
+                <article className="console-card" key={c.repo}>
+                  <div className="console-head">
+                    <div>
+                      <h3 className="console-title">{c.name}</h3>
+                      <div className="console-stack">{c.stack}</div>
+                    </div>
+                    <a className="console-port" href={`http://127.0.0.1:${c.port}`} target="_blank" rel="noreferrer">:{c.port}</a>
+                  </div>
+                  <div className="copy-row">
+                    <div className="cmd">{command}</div>
+                    <button className="small-btn" onClick={() => copy(command, `console-${c.repo}`)}>{copied === `console-${c.repo}` ? 'Copied' : 'Copy'}</button>
+                  </div>
+                  <p className="console-note">Read-only mount · path-traversal protected · smoke tests via <span className="mono">--profile test</span></p>
+                </article>
+              );
+            })}
+          </div>
         </section>
 
         <section id="contribute" className="contribute-band" aria-label="Contribute">
