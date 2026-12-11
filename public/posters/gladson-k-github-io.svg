@@ -19,8 +19,8 @@
   <text x="60" y="158" font-size="44" font-weight="700" fill="#f2f7f7" font-family="Space Grotesk, DejaVu Sans, Arial, sans-serif">Engineering Observatory Portfolio</text>
   <g transform="translate(70 176)"><rect x="0" y="-22" width="190" height="34" rx="17" fill="#f0b46c" fill-opacity="0.12" stroke="#f0b46c" stroke-opacity="0.45"/>
       <text x="95" y="1" text-anchor="middle" font-size="14" fill="#ffdcae" font-family="IBM Plex Mono, DejaVu Sans Mono, monospace" letter-spacing="1">PRODUCTS &amp;AMP; INTERACTI</text></g>
-<g transform="translate(280 176)"><rect x="0" y="-22" width="90" height="34" rx="17" fill="#f0b46c" fill-opacity="0.12" stroke="#f0b46c" stroke-opacity="0.45"/>
-      <text x="45" y="1" text-anchor="middle" font-size="14" fill="#ffdcae" font-family="IBM Plex Mono, DejaVu Sans Mono, monospace" letter-spacing="1">HTML</text></g>
+<g transform="translate(280 176)"><rect x="0" y="-22" width="124" height="34" rx="17" fill="#f0b46c" fill-opacity="0.12" stroke="#f0b46c" stroke-opacity="0.45"/>
+      <text x="62" y="1" text-anchor="middle" font-size="14" fill="#ffdcae" font-family="IBM Plex Mono, DejaVu Sans Mono, monospace" letter-spacing="1">JAVASCRIPT</text></g>
 <g transform="translate(490 176)"><rect x="0" y="-22" width="164" height="34" rx="17" fill="#f0b46c" fill-opacity="0.12" stroke="#f0b46c" stroke-opacity="0.45"/>
       <text x="82" y="1" text-anchor="middle" font-size="14" fill="#ffdcae" font-family="IBM Plex Mono, DejaVu Sans Mono, monospace" letter-spacing="1">LIVE PORTFOLIO</text></g>
   <g transform="translate(70 250)">
