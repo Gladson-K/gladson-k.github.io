@@ -1,21 +1,20 @@
 {
   "slug": "gladson-k-github-io",
   "repo": "Gladson-K/gladson-k.github.io",
-  "title": "Engineering Observatory Portfolio",
-  "tagline": "A living portfolio that auto-syncs starred GitHub projects into an interactive observatory with demos and contribution paths.",
+  "title": "Product Portfolio",
+  "tagline": "A fast, accessible product portfolio for engineering, research, and edge-AI work, with demos and review invitations.",
   "domain": "Products & Interaction",
   "scope": [
-    "Aggregates all starred GitHub repositories and keeps the portfolio updated as new stars are added.",
-    "Presents each project with scope, use cases, demo media, run commands, and direct contribution links.",
-    "Provides a unique constellation-style GUI with searchable grid/table views for fast access."
+    "Presents selected projects with outcomes, scope, use cases, demo media, and source links.",
+    "Keeps project metadata and latest public updates current through an automated GitHub sync.",
+    "Provides a responsive project map, search, filters, and detail views in dark and light themes."
   ],
   "useCases": [
-    "Showcase engineering work to collaborators and recruiters.",
-    "Discover any project quickly and jump to code, issues, or demos.",
-    "Onboard contributors with clear fork/PR paths and runnable commands."
+    "Give hiring managers and collaborators a fast way to understand the work.",
+    "Let visitors run local demos and request a focused product review.",
+    "Help contributors find an issue, run a project, and open a pull request."
   ],
   "stack": [
-    "HTML",
     "TypeScript",
     "React",
     "Vite",
@@ -27,7 +26,7 @@
     "label": "Live portfolio",
     "command": "docker compose up --build",
     "url": "https://gladson-k.github.io/",
-    "note": "Static site. Docker serves the production build via nginx on localhost:8080."
+    "note": "Static site. Docker serves the production build through nginx at localhost:8080."
   },
   "contribute": {
     "goodFirst": "https://github.com/Gladson-K/gladson-k.github.io/issues",

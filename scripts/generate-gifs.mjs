@@ -44,39 +44,53 @@ function wrap(text, max=42, lines=3) {
 
 function paletteFor(domain) { return DOMAIN_COLORS[domain] || ['#122224', '#7dd3c7', '#d6f3ee']; }
 
-function frameSvg(project, sceneIndex, totalScenes) {
+function shortTitle(title, max = 30) {
+  const clean = String(title || 'Project').trim();
+  return clean.length > max ? clean.slice(0, max - 1).trimEnd() + '…' : clean;
+}
+function formatDate(iso) {
+  if (!iso) return '';
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return '';
+  return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }).toUpperCase();
+}
+
+function frameSvg(project, sceneIndex, _totalScenes) {
   const [bg, accent, soft] = paletteFor(project.domain);
-  const title = esc(project.title);
-  const domain = esc(project.domain);
-  const tagline = esc(project.tagline || '');
-  const repo = esc(project.repo || '');
-  const lang = esc(project.language || (project.stack||[])[0] || 'Project');
-  const safety = esc(project.safetyTier || 'standard');
-  const demoLabel = esc(project.demo?.label || 'Preview');
-  const demoCmd = esc((project.demo?.command || '').slice(0, 72));
-  const scenes = ['SCOPE', 'USE CASES', 'DEMO / RUN', 'CONTRIBUTE'];
+  const title = esc(shortTitle(project.title));
+  const domain = project.domain || 'Project';
+  const lang = project.language || (project.stack || [])[0] || 'Project';
+  const safety = project.safetyTier || 'standard';
+  const demoLabel = project.demo?.label || 'Preview';
+  const scenes = ['SCOPE', 'USE CASES', 'DEMO', 'NEXT STEP'];
   const scene = scenes[sceneIndex] || scenes[0];
 
-  const bullets = (sceneIndex === 0 ? (project.scope||[]) : sceneIndex === 1 ? (project.useCases||[]) : sceneIndex === 2 ? [project.demo?.label || 'Demo', project.demo?.note || '', `Command: ${project.demo?.command || ''}`] : [`Repository: ${project.repo}`, 'Fork, branch, test, and open a pull request.', project.license ? `License: ${project.license}` : 'No license file detected yet.']).slice(0,3);
-  const bulletLines = bullets.map((b, i) => {
+  const bullets = (sceneIndex === 0 ? (project.scope || []) : sceneIndex === 1 ? (project.useCases || []) : sceneIndex === 2 ? [project.demo?.label || 'Demo', project.demo?.note || '', `Command: ${project.demo?.command || ''}`] : ['Open the source, review the latest change, and pick a clear next step.', 'Use synthetic or public data for demos.', project.license ? `License: ${project.license}` : 'No license file detected yet.']).slice(0, 3);
+  const bulletCards = bullets.map((b, i) => {
     const lines = wrap(b, 58, 2);
-    const y = 250 + i * 74;
-    return `<g transform="translate(70 ${y})">
-      <circle cx="0" cy="-8" r="5" fill="${accent}" opacity="0.9"/>
-      <text x="18" y="0" font-size="24" fill="#eef5f4" font-family="IBM Plex Sans, DejaVu Sans, Arial, sans-serif">${esc(lines[0]||'')}</text>
-      ${lines[1] ? `<text x="18" y="28" font-size="24" fill="#aebcbc" font-family="IBM Plex Sans, DejaVu Sans, Arial, sans-serif">${esc(lines[1])}</text>` : ''}
+    const y = 258 + i * 74;
+    return `<g transform="translate(60 ${y})">
+      <rect x="0" y="0" width="840" height="62" rx="12" fill="#0b1517" fill-opacity="0.72" stroke="${accent}" stroke-opacity="0.18"/>
+      <circle cx="28" cy="31" r="13" fill="${accent}" fill-opacity="0.14" stroke="${accent}" stroke-opacity="0.45"/>
+      <text x="28" y="35" text-anchor="middle" font-size="11" fill="${soft}" font-family="IBM Plex Mono, DejaVu Sans Mono, monospace">${String(i + 1).padStart(2, '0')}</text>
+      <text x="56" y="25" font-size="21" fill="#eef5f4" font-family="IBM Plex Sans, DejaVu Sans, Arial, sans-serif">${esc(lines[0] || '')}</text>
+      ${lines[1] ? `<text x="56" y="49" font-size="19" fill="#aebcbc" font-family="IBM Plex Sans, DejaVu Sans, Arial, sans-serif">${esc(lines[1])}</text>` : ''}
     </g>`;
-  }).join('\n');
+  }).join('');
 
-  const chips = [domain, lang, demoLabel, safety !== 'standard' ? safety : null].filter(Boolean).slice(0,4);
-  const chipSvg = chips.map((c, i) => {
-    const x = 70 + i * 210;
-    const w = Math.min(190, Math.max(90, c.length * 10 + 24));
-    return `<g transform="translate(${x} 176)"><rect x="0" y="-22" width="${w}" height="34" rx="17" fill="${accent}" fill-opacity="0.12" stroke="${accent}" stroke-opacity="0.45"/>
-      <text x="${w/2}" y="1" text-anchor="middle" font-size="14" fill="${soft}" font-family="IBM Plex Mono, DejaVu Sans Mono, monospace" letter-spacing="1">${esc(c.toUpperCase().slice(0,24))}</text></g>`;
-  }).join('\n');
+  const chips = [domain, lang, demoLabel, safety !== 'standard' ? safety : null].filter(Boolean).slice(0, 4);
+  let chipX = 60;
+  const chipSvg = chips.map((c) => {
+    const label = c.toUpperCase().slice(0, 24);
+    const w = Math.min(210, Math.max(96, label.length * 8 + 24));
+    const markup = `<g transform="translate(${chipX} 204)"><rect x="0" y="0" width="${w}" height="32" rx="16" fill="${accent}" fill-opacity="0.12" stroke="${accent}" stroke-opacity="0.42"/>
+      <text x="${w / 2}" y="20" text-anchor="middle" font-size="13" fill="${soft}" font-family="IBM Plex Mono, DejaVu Sans Mono, monospace" letter-spacing="0.8">${esc(label)}</text></g>`;
+    chipX += w + 10;
+    return markup;
+  }).join('');
 
-  const dots = scenes.map((s,i)=>`<g transform="translate(${690 + i*58} 496)"><circle cx="0" cy="0" r="${i===sceneIndex?7:4}" fill="${i===sceneIndex?accent:'#7f9496'}" opacity="${i===sceneIndex?1:0.55}"/><text x="0" y="24" text-anchor="middle" font-size="9" fill="#8fa1a3" font-family="IBM Plex Mono, DejaVu Sans Mono, monospace">${esc(s.split(' ')[0])}</text></g>`).join('');
+  const updateLabel = formatDate(project.latestCommit?.committedAt || project.pushedAt);
+  const bars = scenes.map((_, i) => `<rect x="${704 + i * 46}" y="500" width="${i === sceneIndex ? 30 : 18}" height="4" rx="2" fill="${i === sceneIndex ? accent : '#7f9496'}" opacity="${i === sceneIndex ? 1 : 0.45}"/>`).join('');
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
   <defs>
@@ -90,22 +104,18 @@ function frameSvg(project, sceneIndex, totalScenes) {
   <rect width="${W}" height="${H}" fill="url(#grid)"/>
   <ellipse cx="760" cy="120" rx="260" ry="160" fill="${accent}" fill-opacity="0.10"/>
   <ellipse cx="180" cy="470" rx="260" ry="160" fill="${accent}" fill-opacity="0.06"/>
-  <rect x="28" y="28" width="${W-56}" height="${H-56}" rx="22" fill="none" stroke="#9bb7b8" stroke-opacity="0.18"/>
-  <rect x="28" y="28" width="${W-56}" height="86" rx="22" fill="#0d1719" fill-opacity="0.55"/>
-  <rect x="28" y="88" width="${W-56}" height="26" fill="#0d1719" fill-opacity="0.55"/>
-  <text x="60" y="72" font-size="20" fill="${soft}" font-family="IBM Plex Mono, DejaVu Sans Mono, monospace" letter-spacing="2">GLADSON K. / ENGINEERING OBSERVATORY</text>
-  <text x="900" y="72" text-anchor="end" font-size="14" fill="#93a6a8" font-family="IBM Plex Mono, DejaVu Sans Mono, monospace">${sceneIndex+1}/${totalScenes} ${esc(scene)}</text>
-  <rect x="60" y="122" width="360" height="4" rx="2" fill="url(#glow)"/>
-  <text x="60" y="158" font-size="44" font-weight="700" fill="#f2f7f7" font-family="Space Grotesk, DejaVu Sans, Arial, sans-serif">${title.slice(0,34)}</text>
+  <rect x="28" y="28" width="${W - 56}" height="${H - 56}" rx="22" fill="none" stroke="#9bb7b8" stroke-opacity="0.18"/>
+  <rect x="28" y="28" width="${W - 56}" height="76" rx="22" fill="#0d1719" fill-opacity="0.58"/>
+  <rect x="28" y="78" width="${W - 56}" height="26" fill="#0d1719" fill-opacity="0.58"/>
+  <text x="60" y="73" font-size="18" fill="${soft}" font-family="IBM Plex Mono, DejaVu Sans Mono, monospace" letter-spacing="1.6">GLADSON K. / PRODUCT PORTFOLIO</text>
+  <text x="900" y="73" text-anchor="end" font-size="13" fill="#93a6a8" font-family="IBM Plex Mono, DejaVu Sans Mono, monospace">${esc(scene)}</text>
+  <rect x="60" y="124" width="360" height="4" rx="2" fill="url(#glow)"/>
+  <text x="60" y="176" font-size="40" font-weight="700" fill="#f2f7f7" font-family="Space Grotesk, DejaVu Sans, Arial, sans-serif">${title}</text>
   ${chipSvg}
-  ${bulletLines}
-  <rect x="60" y="450" width="560" height="52" rx="10" fill="#081112" fill-opacity="0.8" stroke="#9bb7b8" stroke-opacity="0.16"/>
-  <text x="82" y="473" font-size="11" fill="#8ea2a4" font-family="IBM Plex Mono, DejaVu Sans Mono, monospace">REPO</text>
-  <text x="82" y="492" font-size="15" fill="${soft}" font-family="IBM Plex Mono, DejaVu Sans Mono, monospace">${repo.slice(0,52)}</text>
-  <text x="650" y="470" font-size="11" fill="#8ea2a4" font-family="IBM Plex Mono, DejaVu Sans Mono, monospace">DEMO</text>
-  <text x="650" y="492" font-size="14" fill="#d7e4e4" font-family="IBM Plex Mono, DejaVu Sans Mono, monospace">${demoCmd || 'See repository README for run steps'}</text>
-  ${dots}
-  <text x="60" y="502" font-size="11" fill="#7f9496" font-family="IBM Plex Mono, DejaVu Sans Mono, monospace">${esc(tagline).slice(0,78)}</text>
+  ${bulletCards}
+  <text x="60" y="514" font-size="11" fill="#8ea2a4" font-family="IBM Plex Mono, DejaVu Sans Mono, monospace">SCOPE · USE CASES · DEMO · NEXT STEP</text>
+  ${updateLabel ? `<text x="900" y="514" text-anchor="end" font-size="11" fill="#8ea2a4" font-family="IBM Plex Mono, DejaVu Sans Mono, monospace">UPDATED ${esc(updateLabel)}</text>` : ''}
+  ${bars}
 </svg>`;
 }
 
@@ -148,12 +158,12 @@ async function main() {
 
   const projects = github.repos.map(r => {
     const c = byRepo.get(r.fullName.toLowerCase());
-    if (c) return { ...c, language: r.language, license: r.license, fullName: r.fullName };
+    if (c) return { ...c, language: r.language, license: r.license, fullName: r.fullName, latestCommit: r.latestCommit };
     return {
       slug: slugify(r.name), repo: r.fullName, title: r.name.replace(/[-_]/g,' '),
-      tagline: r.description || 'Starred repository', domain: 'Software & ML', language: r.language, license: r.license,
+      tagline: r.description || 'Open-source project', domain: 'Software & ML', language: r.language, license: r.license, latestCommit: r.latestCommit,
       scope: [r.description || r.fullName], useCases: [`Explore ${r.name}`], stack: [r.language || 'Mixed'],
-      demo: { type: 'none', label: 'Generated preview', command: `git clone ${r.htmlUrl}.git`, note: 'Auto-added from stars.' },
+      demo: { type: 'none', label: 'Generated preview', command: `git clone ${r.htmlUrl}.git`, note: 'Auto-generated project preview.' },
       safetyTier: 'review-required'
     };
   });

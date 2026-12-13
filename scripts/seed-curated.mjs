@@ -5,13 +5,13 @@ const items = [
   {
     slug: "gladson-k-github-io",
     repo: "Gladson-K/gladson-k.github.io",
-    title: "Engineering Observatory Portfolio",
-    tagline: "A living portfolio that auto-syncs starred GitHub projects into an interactive observatory with demos and contribution paths.",
+    title: "Gladson K. Product Portfolio",
+    tagline: "A product portfolio that presents engineering, research, and edge-AI projects with demos, latest changes, and clear review paths.",
     domain: "Products & Interaction",
     scope: [
-      "Aggregates all starred GitHub repositories and keeps the portfolio updated as new stars are added.",
+      "Curates the selected project portfolio and keeps summaries, demos, and latest changes current.",
       "Presents each project with scope, use cases, demo media, run commands, and direct contribution links.",
-      "Provides a unique constellation-style GUI with searchable grid/table views for fast access."
+      "Provides a product-focused GUI with searchable map, card, update, and index views."
     ],
     useCases: ["Showcase engineering work to collaborators and recruiters.", "Discover any project quickly and jump to code, issues, or demos.", "Onboard contributors with clear fork/PR paths and runnable commands."],
     stack: ["HTML","TypeScript","React","Vite","GitHub API","Docker"],

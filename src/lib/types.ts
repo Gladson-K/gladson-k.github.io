@@ -1,6 +1,15 @@
 export type SafetyTier = 'standard' | 'safety-advisory' | 'health-research' | 'privacy-sensitive' | 'review-required';
 export type DemoType = 'web' | 'compose' | 'local' | 'docs' | 'none';
 
+export interface LatestCommit {
+  sha: string;
+  shortSha: string;
+  message: string;
+  committedAt: string;
+  author: string;
+  url: string;
+}
+
 export interface GitHubRepo {
   id: number;
   name: string;
@@ -21,6 +30,7 @@ export interface GitHubRepo {
   updatedAt: string;
   createdAt: string;
   owner: string;
+  latestCommit: LatestCommit | null;
 }
 
 export interface GitHubData {
@@ -72,6 +82,7 @@ export interface Project extends CuratedProject {
   defaultBranch: string;
   htmlUrl: string;
   owner: string;
+  latestCommit: LatestCommit | null;
   gif: string;
   poster: string;
   searchText: string;

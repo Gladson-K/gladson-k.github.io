@@ -29,7 +29,7 @@ for (const { file, data } of curated) {
 const curatedRepos = new Set(curated.map(c => c.data.repo.toLowerCase()));
 for (const repo of github.repos) {
   if (!curatedRepos.has(repo.fullName.toLowerCase())) {
-    errors.push(`Missing curated content for starred repo ${repo.fullName} (${repo.name}). Run sync or add src/content/projects/<slug>.json`);
+    errors.push(`Missing curated content for public repo ${repo.fullName} (${repo.name}). Run sync or add src/content/projects/<slug>.json`);
   }
 }
 
@@ -38,4 +38,4 @@ if (errors.length) {
   for (const e of errors) console.error(' - ' + e);
   process.exit(1);
 }
-console.log(`Validated ${curated.length} curated projects against ${github.repos.length} starred repos.`);
+console.log(`Validated ${curated.length} curated projects against ${github.repos.length} public repos.`);

@@ -49,21 +49,21 @@ try {
   await page.waitForSelector('.hero');
   await page.waitForTimeout(1200);
 
-  console.log('capturing dark observatory');
-  await page.screenshot({ path: `${OUT}/observatory-dark.png`, fullPage: true });
+  console.log('capturing dark portfolio');
+  await page.screenshot({ path: `${OUT}/portfolio-dark.png`, fullPage: true });
 
-  console.log('capturing light observatory');
+  console.log('capturing light portfolio');
   await page.click('button[aria-label="Toggle theme"]');
   await page.waitForTimeout(400);
-  await page.screenshot({ path: `${OUT}/observatory-light.png`, fullPage: true });
+  await page.screenshot({ path: `${OUT}/portfolio-light.png`, fullPage: true });
 
   console.log('capturing consoles section');
-  await page.locator('#consoles').scrollIntoViewIfNeeded();
+  await page.locator('#demos').scrollIntoViewIfNeeded();
   await page.waitForTimeout(300);
   await page.screenshot({ path: `${OUT}/consoles.png` });
 
   console.log('capturing project modal');
-  await page.locator('#projects .card').first().click();
+  await page.locator('#work .card').first().click();
   await page.waitForSelector('.modal');
   await page.waitForTimeout(300);
   await page.screenshot({ path: `${OUT}/project-modal.png` });

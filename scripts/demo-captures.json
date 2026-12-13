@@ -125,5 +125,23 @@
     "frameDelay": 350,
     "gifDelay": 140,
     "note": "Run: npm ci && npm run dev. Capture synthetic/model data only; do not attach live facility or personal data."
+  },
+  "edge-fit": {
+    "url": "http://127.0.0.1:8000",
+    "viewport": {
+      "width": 1360,
+      "height": 768
+    },
+    "initialWait": 2000,
+    "actions": [
+      {
+        "type": "wait",
+        "ms": 1000
+      }
+    ],
+    "frames": 20,
+    "frameDelay": 350,
+    "gifDelay": 140,
+    "note": "Run: docker compose up --build in the edge-fit project. Upload only synthetic or public ONNX models."
   }
 }

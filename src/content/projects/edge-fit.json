@@ -1,0 +1,37 @@
+{
+  "slug": "edge-fit",
+  "repo": "Gladson-K/edge-fit",
+  "title": "EdgeFit",
+  "tagline": "Quantization analysis for open models on NPU, CPU, MCU, and open hardware, with no vendor SDK required.",
+  "domain": "Embedded & Edge",
+  "scope": [
+    "Analyzes ONNX models against deployment targets and reports unsupported operations, dynamic shapes, dtype risks, size, and compute estimates.",
+    "Quantizes models to int8, int16, int4, or FP8, runs them on ONNX Runtime, and profiles execution layer by layer.",
+    "Ships a loopback-only web UI and API for local analysis, plus CLI workflows for reproducible CI gates."
+  ],
+  "useCases": [
+    "Check whether a model can run on an edge target before committing to a toolchain.",
+    "Estimate model size and compute cost for open hardware, MCUs, CPUs, and NPUs.",
+    "Quantize and profile open models locally without a vendor SDK or cloud upload."
+  ],
+  "stack": [
+    "Python",
+    "ONNX",
+    "ONNX Runtime",
+    "FastAPI",
+    "Docker"
+  ],
+  "demo": {
+    "type": "compose",
+    "label": "Docker web demo",
+    "command": "docker compose up --build",
+    "url": "http://127.0.0.1:8000",
+    "note": "Loopback-only demo. Upload only synthetic or public ONNX models; hardware profiles are illustrative and not vendor-certified."
+  },
+  "contribute": {
+    "goodFirst": "https://github.com/Gladson-K/edge-fit/issues",
+    "guide": "https://github.com/Gladson-K/edge-fit/blob/main/README.md"
+  },
+  "safetyTier": "standard",
+  "featured": true
+}

@@ -9,7 +9,7 @@ const CURATED_DIR = path.join(ROOT, 'src/content/projects');
 
 const headers = {
   'Accept': 'application/vnd.github+json',
-  'User-Agent': 'gladson-k-observatory',
+  'User-Agent': 'gladson-k-portfolio',
   ...(TOKEN ? { Authorization: `Bearer ${TOKEN}` } : {}),
 };
 
@@ -35,6 +35,35 @@ async function fetchAllStarred() {
   return items;
 }
 
+async function fetchLatestCommit(repo) {
+  if (!repo.defaultBranch) return null;
+  try {
+    const commits = await fetchJSON(`https://api.github.com/repos/${repo.fullName}/commits?per_page=1&sha=${encodeURIComponent(repo.defaultBranch)}`);
+    const commit = Array.isArray(commits) ? commits[0] : null;
+    if (!commit) return null;
+    return {
+      sha: commit.sha,
+      shortSha: commit.sha.slice(0, 7),
+      message: (commit.commit?.message || '').split('\n')[0].slice(0, 180),
+      committedAt: commit.commit?.committer?.date || commit.commit?.author?.date || '',
+      author: commit.commit?.author?.name || commit.author?.login || '',
+      url: commit.html_url || `${repo.htmlUrl}/commit/${commit.sha}`,
+    };
+  } catch (err) {
+    console.warn(`Latest commit unavailable for ${repo.fullName}: ${err.message}`);
+    return null;
+  }
+}
+
+async function mapLimit(items, limit, fn) {
+  const results = [];
+  for (let i = 0; i < items.length; i += limit) {
+    const batch = items.slice(i, i + limit);
+    results.push(...await Promise.all(batch.map(fn)));
+  }
+  return results;
+}
+
 function slugify(name) {
   return name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 }
@@ -57,15 +86,15 @@ function fallbackCurated(repo) {
     slug,
     repo: repo.fullName,
     title: repo.name.replace(/[-_]/g, ' '),
-    tagline: (repo.description || 'Starred GitHub repository').slice(0, 140),
+    tagline: (repo.description || 'Open-source project.').slice(0, 140),
     domain,
     scope: [
       (repo.description || `Explore ${repo.name} source, issues, and evolution.`),
-      'This entry was auto-created from GitHub star metadata and should be curated with deeper scope and use cases.',
+      'Auto-generated project draft. Add a concise product summary and use cases.',
     ],
     useCases: [
       `Understand the purpose and architecture of ${repo.name}.`,
-      `Reuse or contribute to ${repo.name} through GitHub issues and pull requests.`,
+      `Reuse or contribute to ${repo.name} through issues and pull requests.`,
     ],
     stack: [repo.language || 'Mixed / documented in repo'].filter(Boolean),
     demo: {
@@ -103,7 +132,7 @@ async function main() {
   let starred;
   try {
     starred = await fetchAllStarred();
-    console.log(`Fetched ${starred.length} starred repos for ${USER}`);
+    console.log(`Fetched ${starred.length} public repos for ${USER}`);
   } catch (err) {
     console.warn(`GitHub fetch failed (${err.message}). Using existing src/data/github.json if present.`);
     try {
@@ -115,7 +144,7 @@ async function main() {
     }
   }
 
-  const normalized = starred.map(r => ({
+  const baseRepos = starred.map(r => ({
     id: r.id,
     name: r.name,
     fullName: r.full_name,
@@ -137,6 +166,11 @@ async function main() {
     owner: r.owner?.login || USER,
   })).sort((a,b) => new Date(b.pushedAt) - new Date(a.pushedAt));
 
+  const normalized = await mapLimit(baseRepos, 4, async repo => ({
+    ...repo,
+    latestCommit: await fetchLatestCommit(repo),
+  }));
+
   const payload = {
     generatedAt: new Date().toISOString(),
     user: USER,
@@ -146,7 +180,7 @@ async function main() {
   await fs.mkdir(path.dirname(DATA_PATH), { recursive: true });
   await fs.writeFile(DATA_PATH, JSON.stringify(payload, null, 2) + '\n');
   const created = await ensureCurated(normalized);
-  if (created.length) console.log(`Auto-created curated stubs for new starred repos: ${created.join(', ')}`);
+  if (created.length) console.log(`Auto-created curated stubs for new public projects: ${created.join(', ')}`);
   else console.log('No new curated stubs needed.');
 }
 

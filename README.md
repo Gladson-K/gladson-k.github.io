@@ -1,13 +1,16 @@
-# Gladson K. Engineering Observatory
+# Gladson K. Product Portfolio
 
-A static, GitHub Pages-ready portfolio that maps **all starred GitHub repositories** for `Gladson-K` into an interactive observatory.
+A responsive product portfolio focused on engineering, research, and edge-AI work. Each project shows its scope, use cases, demo path, latest public change, and source link.
 
-It includes:
-- auto-sync from GitHub stars (new stars get added automatically)
-- per-project scope, use cases, demo command, and contribution links
-- generated GIF previews for every project
-- real-demo capture tooling (Playwright) for runnable projects
-- Docker Compose deployment for local preview
+## What it includes
+
+- Product-first project summaries for a technical audience
+- Project map, card, update, and index views
+- Local Docker demo commands
+- Latest commit metadata synced from GitHub
+- Dark and light themes with accessible contrast
+- Profile visit counter stored only in the browser
+- Prewritten product review request email
 
 ## Run locally
 
@@ -35,60 +38,35 @@ docker compose up --build
 
 Open http://127.0.0.1:8080.
 
-## Keep starred repos updated
+## Keep project metadata current
 
 ```bash
-npm run sync:github
+GITHUB_TOKEN="$(gh auth token)" npm run sync:github
 npm run gifs
 npm run validate:data
 ```
 
-`sync:github` fetches starred repos and auto-creates a curated stub in `src/content/projects/` for any new starred repo. The scheduled GitHub Action also opens a PR with updates.
-
-## Local repository consoles
-
-Every scaffolded repository now ships a read-only console under its own `gui/`
-folder: a FastAPI backend plus a static dashboard for browsing docs and files.
-The site's **Consoles** section lists them with ports and copy-ready commands.
-
-```bash
-cd <repo>
-docker compose -f gui/docker-compose.yml up --build -d
-# open http://127.0.0.1:<port> (see src/data/consoles.json)
-docker compose -f gui/docker-compose.yml down
-```
-
-The repository is mounted read-only; the console never executes repo code.
-
-## Screenshots
-
-```bash
-npm run build
-npm run screenshot   # writes docs/screenshots/*.png via Playwright
-```
-
-Captures the dark and light observatory, the consoles section, and a project
-modal. CI runs the same script and uploads the images as an artifact.
+`sync:github` refreshes public project metadata and the latest commit for each project. The scheduled workflow opens a pull request with updates.
 
 ## Real demo GIF capture
 
 For a running local app:
 
 ```bash
-node scripts/capture-demo.mjs productmesh
+node scripts/capture-demo.mjs edge-fit
 ```
 
-See `scripts/demo-captures.json`. Use synthetic/demo data only.
+See `scripts/demo-captures.json`. Use synthetic or public demo data only.
 
 ## Project structure
 
-- `src/data/github.json` — synced GitHub star metadata
-- `src/content/projects/*.json` — curated scope/use-cases/demo metadata
-- `scripts/sync-github.mjs` — star sync + auto-add stub
-- `scripts/generate-gifs.mjs` — generates GIF/poster for every project
-- `scripts/capture-demo.mjs` — captures real UI demo GIFs
+- `src/data/github.json` — public project metadata and latest commit
+- `src/content/projects/*.json` — curated product summaries
+- `scripts/sync-github.mjs` — metadata sync
+- `scripts/generate-gifs.mjs` — project preview GIFs and posters
+- `scripts/capture-demo.mjs` — real UI demo capture
 - `public/gifs/` — project previews
 
 ## Safety
 
-Health/safety/privacy-sensitive projects are marked with notices. Demos must use synthetic data only. This portfolio makes no clinical, certified-safety, or legal-compliance claims.
+Health and safety-sensitive projects are marked with notices. Demos must use synthetic or public data only. This portfolio makes no clinical, certified-safety, or legal-compliance claims.

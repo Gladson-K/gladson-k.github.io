@@ -1,9 +1,9 @@
 {
-  "name": "gladson-k-observatory",
+  "name": "gladson-k-portfolio",
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Engineering observatory portfolio with auto-synced GitHub stars, demos and contribution paths.",
+  "description": "Product portfolio for Gladson K. with local demos, latest public changes, and product review requests.",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
