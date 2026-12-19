@@ -1,0 +1,31 @@
+{
+  "slug": "driftgate",
+  "repo": "Gladson-K/DriftGate",
+  "title": "DriftGate",
+  "tagline": "Parity and action-drift gate for on-device robot AI (VLA) deployments. Compares a reference policy against a deployed (quantized/compiled) o",
+  "domain": "Embedded & Edge",
+  "scope": [
+    "Parity and action-drift gate for on-device robot AI (VLA) deployments. Compares a reference policy against a deployed (quantized/compiled) one on identical observations, scores action-level and per-submodule drift, attributes likely culprit, and exits non-zero in CI when the gate fails.",
+    "Auto-generated project draft. Add a concise product summary and use cases."
+  ],
+  "useCases": [
+    "Understand the purpose and architecture of DriftGate.",
+    "Reuse or contribute to DriftGate through issues and pull requests."
+  ],
+  "stack": [
+    "Python"
+  ],
+  "demo": {
+    "type": "none",
+    "label": "Generated preview",
+    "command": "git clone https://github.com/Gladson-K/DriftGate.git",
+    "note": "No verified runnable demo metadata yet. A generated scope GIF is shown."
+  },
+  "contribute": {
+    "goodFirst": "https://github.com/Gladson-K/DriftGate/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22",
+    "guide": "https://github.com/Gladson-K/DriftGate/blob/main/AGENTS.md"
+  },
+  "safetyTier": "review-required",
+  "featured": false,
+  "generated": true
+}

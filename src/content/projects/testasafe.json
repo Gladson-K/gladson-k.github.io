@@ -1,0 +1,31 @@
+{
+  "slug": "testasafe",
+  "repo": "Gladson-K/TestaSafe",
+  "title": "TestaSafe",
+  "tagline": "simulation-based testing tool. It runs scenario logic only against a bundled, in-memory synthetic target; it reads firewall rules only from ",
+  "domain": "Software & ML",
+  "scope": [
+    "simulation-based testing tool. It runs scenario logic only against a bundled, in-memory synthetic target; it reads firewall rules only from a text file you supply. It never attacks, scans, or connects to a real network, firewall, or third-party system.",
+    "Auto-generated project draft. Add a concise product summary and use cases."
+  ],
+  "useCases": [
+    "Understand the purpose and architecture of TestaSafe.",
+    "Reuse or contribute to TestaSafe through issues and pull requests."
+  ],
+  "stack": [
+    "Python"
+  ],
+  "demo": {
+    "type": "none",
+    "label": "Generated preview",
+    "command": "git clone https://github.com/Gladson-K/TestaSafe.git",
+    "note": "No verified runnable demo metadata yet. A generated scope GIF is shown."
+  },
+  "contribute": {
+    "goodFirst": "https://github.com/Gladson-K/TestaSafe/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22",
+    "guide": "https://github.com/Gladson-K/TestaSafe/blob/main/AGENTS.md"
+  },
+  "safetyTier": "standard",
+  "featured": false,
+  "generated": true
+}
