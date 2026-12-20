@@ -1,0 +1,36 @@
+{
+  "slug": "testasafe",
+  "repo": "Gladson-K/TestaSafe",
+  "title": "TestaSafe",
+  "tagline": "Simulation-based security validation that checks firewall rules and scenarios without touching real systems.",
+  "domain": "Engineering Systems",
+  "scope": [
+    "Runs defensive security scenarios against a bundled in-memory synthetic target, not live networks or third-party systems.",
+    "Lints user-supplied firewall rule text for risky patterns and maps findings to common compliance frameworks.",
+    "Provides a CLI, FastAPI backend, and React dashboard for local assessments and JSON evidence reports."
+  ],
+  "useCases": [
+    "Validate firewall rule changes before deployment in a safe local sandbox.",
+    "Generate evidence-style security assessment reports for review workflows.",
+    "Teach or demo defensive security checks without scanning real infrastructure."
+  ],
+  "stack": [
+    "Python",
+    "FastAPI",
+    "React",
+    "Docker"
+  ],
+  "demo": {
+    "type": "compose",
+    "label": "Local Docker GUI",
+    "command": "docker compose up --build",
+    "url": "http://localhost:8080",
+    "note": "Simulation only. Uses bundled synthetic targets and user-supplied rule text. No scanning, exploits, or connections to real systems."
+  },
+  "contribute": {
+    "goodFirst": "https://github.com/Gladson-K/TestaSafe/issues",
+    "guide": "https://github.com/Gladson-K/TestaSafe/blob/main/README.md"
+  },
+  "safetyTier": "review-required",
+  "featured": true
+}

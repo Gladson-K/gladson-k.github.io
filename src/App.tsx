@@ -86,8 +86,10 @@ export default function App() {
   const [lang, setLang] = useState('all');
   const [demo, setDemo] = useState('all');
   const [sort, setSort] = useState<Sort>('featured');
+  const [featuredOnly, setFeaturedOnly] = useState(false);
   const [active, setActive] = useState<Project | null>(null);
   const [copied, setCopied] = useState('');
+  const [showTop, setShowTop] = useState(false);
 
   useEffect(() => {
     const apply = () => {
@@ -120,8 +122,16 @@ export default function App() {
     return () => window.removeEventListener('keydown', onKey);
   }, [active]);
 
+  useEffect(() => {
+    const onScroll = () => setShowTop(window.scrollY > 700);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
   const filtered = useMemo(() => {
     let list = projects.filter(p => {
+      if (featuredOnly && !p.featured) return false;
       if (domain !== 'all' && p.domain !== domain) return false;
       if (lang !== 'all' && p.language !== lang) return false;
       if (demo === 'runnable' && !(p.demo.type === 'compose' || p.demo.type === 'web' || p.demo.type === 'local')) return false;
@@ -140,8 +150,11 @@ export default function App() {
       return +new Date(commitDate(b)) - +new Date(commitDate(a));
     });
     return list;
-  }, [q, domain, lang, demo, sort]);
+  }, [q, domain, lang, demo, sort, featuredOnly]);
 
+  const demoReadyCount = useMemo(() => projects.filter(p => p.demo.type !== 'none').length, []);
+  const latestShip = useMemo(() => [...projects].sort((a,b) => +new Date(commitDate(b)) - +new Date(commitDate(a)))[0], []);
+  const resetFilters = () => { setQ(''); setDomain('all'); setLang('all'); setDemo('all'); setSort('featured'); setFeaturedOnly(false); };
   const open = (p: Project) => { setActive(p); window.location.hash = `#/project/${p.slug}`; };
   const close = () => { setActive(null); if (window.location.hash.startsWith('#/project/') || window.location.hash.startsWith('#/repo/')) window.location.hash = '#/'; };
   const copy = async (text: string, key: string) => {
@@ -190,9 +203,12 @@ export default function App() {
             </div>
           </div>
           <div className="hero-stats" aria-label="Portfolio highlights">
-            <div className="stat"><div className="stat-value">Product</div><div className="stat-label">Engineering decisions, release evidence, and usable demos.</div></div>
-            <div className="stat"><div className="stat-value">Research</div><div className="stat-label">Signal processing, model evaluation, and reproducible experiments.</div></div>
+            <div className="stat"><div className="stat-value">{demoReadyCount}<span>ready</span></div><div className="stat-label">Projects with a runnable demo, local app, or live preview path.</div></div>
             <div className="stat"><div className="stat-value">Edge</div><div className="stat-label">Quantization, deployment analysis, and hardware-aware tooling.</div></div>
+            <div className="stat stat-clickable" role="button" tabIndex={0} onClick={() => latestShip && open(latestShip)} onKeyDown={e => { if ((e.key === 'Enter' || e.key === ' ') && latestShip) { e.preventDefault(); open(latestShip); } }}>
+              <div className="stat-value">Latest</div>
+              <div className="stat-label">{latestShip ? <><strong>{latestShip.title}</strong> · {commitMeta(latestShip)}</> : 'Latest public change across the portfolio.'}</div>
+            </div>
             <div className="stat"><div className="stat-value">{visits}<span>visits</span></div><div className="stat-label">Profile visits counted locally in this browser.</div></div>
           </div>
         </section>
@@ -256,9 +272,22 @@ export default function App() {
             </div>
           </div>
           <div className="meta-line">
-            <span className="count">Browse by focus, stack, or demo readiness.</span>
-            <span>Profile refreshed {formatDateLabel(githubMeta.generatedAt)}</span>
+            <div className="meta-actions">
+              <button className={`small-btn ${featuredOnly ? 'active' : ''}`} onClick={() => setFeaturedOnly(v => !v)} aria-pressed={featuredOnly}>{featuredOnly ? 'Featured only' : 'All projects'}</button>
+              {(q || domain !== 'all' || lang !== 'all' || demo !== 'all' || featuredOnly || sort !== 'featured') && <button className="small-btn" onClick={resetFilters}>Clear filters</button>}
+              <span className="meta-hint">Press <span className="mono">/</span> to search · <span className="mono">Esc</span> to close</span>
+            </div>
+            <span className="muted">Profile refreshed {formatDateLabel(githubMeta.generatedAt)}</span>
           </div>
+          {(q || domain !== 'all' || lang !== 'all' || demo !== 'all' || featuredOnly) && (
+            <div className="active-filters" aria-label="Active filters">
+              {featuredOnly && <button className="filter-chip" onClick={() => setFeaturedOnly(false)}>Featured <span aria-hidden="true">×</span></button>}
+              {q && <button className="filter-chip" onClick={() => setQ('')}>Search: {q} <span aria-hidden="true">×</span></button>}
+              {domain !== 'all' && <button className="filter-chip" onClick={() => setDomain('all')}>{domain} <span aria-hidden="true">×</span></button>}
+              {lang !== 'all' && <button className="filter-chip" onClick={() => setLang('all')}>{lang} <span aria-hidden="true">×</span></button>}
+              {demo !== 'all' && <button className="filter-chip" onClick={() => setDemo('all')}>{demo === 'runnable' ? 'Runnable demos' : 'Preview / docs'} <span aria-hidden="true">×</span></button>}
+            </div>
+          )}
         </section>
 
         {view === 'overview' && (
@@ -284,11 +313,14 @@ export default function App() {
           <div className="section-head">
             <div>
               <h2>Selected work</h2>
-              <p>A product view of each project: outcome, scope, demo readiness, latest public change, and next step.</p>
+              <p>Showing <strong>{filtered.length}</strong> of {projects.length} projects. Open a card for scope, use cases, demo, and the latest change.</p>
+            </div>
+            <div className="section-actions">
+              <span className="muted small">{demoReadyCount} runnable demo paths</span>
             </div>
           </div>
 
-          {filtered.length === 0 ? <div className="empty"><strong>No projects match.</strong> Try clearing a filter or search term.</div> : null}
+          {filtered.length === 0 ? <div className="empty"><strong>No projects match.</strong> <button className="inline-link" onClick={resetFilters}>Clear filters</button></div> : null}
 
           {view === 'grid' && (
             <div className="grid">
@@ -428,6 +460,7 @@ export default function App() {
       </main>
 
       {active && <ProjectModal project={active} onClose={close} onCopy={copy} copied={copied} />}
+      {showTop && <button className="back-top" aria-label="Back to top" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>↑ Top</button>}
     </>
   );
 }

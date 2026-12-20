@@ -1,0 +1,37 @@
+{
+  "slug": "driftgate",
+  "repo": "Gladson-K/DriftGate",
+  "title": "DriftGate",
+  "tagline": "A CI gate for on-device robot AI that catches action drift before a quantized policy ships.",
+  "domain": "Embedded & Edge",
+  "scope": [
+    "Compares a reference robot policy against a deployed or quantized policy on identical observations and scores action-level drift.",
+    "Attributes drift to likely submodules, calibrates thresholds, and produces JSON and Markdown reports for review.",
+    "Runs as a CLI, Python workflow, or local Docker UI with mock, ONNX, and command adapters."
+  ],
+  "useCases": [
+    "Gate quantized VLA or robot-policy deployments before release.",
+    "Debug which model submodule caused behavior drift after compilation or optimization.",
+    "Generate reproducible parity evidence for CI and engineering review."
+  ],
+  "stack": [
+    "Python",
+    "ONNX",
+    "FastAPI",
+    "React",
+    "Docker"
+  ],
+  "demo": {
+    "type": "compose",
+    "label": "Local Docker UI demo",
+    "command": "docker compose up --build",
+    "url": "http://localhost:5173",
+    "note": "Runs a local mock demo with synthetic observations. No model upload or external network egress. Numeric closeness does not prove task safety; human review required."
+  },
+  "contribute": {
+    "goodFirst": "https://github.com/Gladson-K/DriftGate/issues",
+    "guide": "https://github.com/Gladson-K/DriftGate/blob/main/README.md"
+  },
+  "safetyTier": "safety-advisory",
+  "featured": true
+}

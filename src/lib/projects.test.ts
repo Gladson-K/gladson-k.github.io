@@ -4,12 +4,14 @@ import { getProjects } from './projects';
 describe('projects', () => {
   it('includes the portfolio projects', () => {
     const projects = getProjects();
-    expect(projects.length).toBeGreaterThanOrEqual(18);
+    expect(projects.length).toBeGreaterThanOrEqual(20);
     const slugs = new Set(projects.map(p => p.slug));
     expect(slugs.has('vibrasense')).toBe(true);
     expect(slugs.has('stratum')).toBe(true);
     expect(slugs.has('rantchit')).toBe(true);
     expect(slugs.has('edge-fit')).toBe(true);
+    expect(slugs.has('driftgate')).toBe(true);
+    expect(slugs.has('testasafe')).toBe(true);
   });
 
   it('has required display fields', () => {

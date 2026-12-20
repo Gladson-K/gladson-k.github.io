@@ -113,5 +113,19 @@
     "port": 18119,
     "stack": "Python \u00b7 ONNX \u00b7 Docker",
     "command": "cd edge-fit && docker compose up --build -d"
+  },
+  {
+    "repo": "driftgate",
+    "name": "DriftGate",
+    "port": 5173,
+    "stack": "Python \u00b7 FastAPI \u00b7 React",
+    "command": "cd driftgate && docker compose up --build -d"
+  },
+  {
+    "repo": "testasafe",
+    "name": "TestaSafe",
+    "port": 8080,
+    "stack": "Python \u00b7 FastAPI \u00b7 React",
+    "command": "cd testasafe && docker compose up --build -d"
   }
 ]

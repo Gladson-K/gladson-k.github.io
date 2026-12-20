@@ -303,6 +303,20 @@ td .sub { color: var(--muted); font-size: 12px; line-height: 1.5; }
 .copy-row .cmd { margin: 0; flex: 1; }
 .small-btn { padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--muted); font-family: var(--mono); font-size: 11px; }
 .small-btn:hover { color: var(--text); border-color: var(--line-strong); }
+.small-btn.active { color: var(--amber); border-color: color-mix(in srgb, var(--amber) 40%, var(--line)); background: color-mix(in srgb, var(--amber) 8%, var(--panel)); }
+.meta-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.meta-hint { color: var(--muted); font-size: 12px; margin-left: 4px; }
+.active-filters { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.filter-chip { padding: 7px 10px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--teal) 28%, var(--line)); background: color-mix(in srgb, var(--teal) 7%, var(--panel)); color: var(--text); font-family: var(--mono); font-size: 11px; cursor: pointer; }
+.filter-chip:hover { border-color: color-mix(in srgb, var(--teal) 50%, var(--line)); }
+.filter-chip span { color: var(--muted); margin-left: 4px; }
+.section-actions { display:flex; align-items:center; gap:10px; }
+.inline-link { background:none; border:none; color: var(--teal); font: inherit; text-decoration: underline; cursor:pointer; padding:0; }
+.stat-clickable { cursor: pointer; }
+.stat-clickable:hover { border-color: var(--line-strong); background: var(--panel-2); }
+.stat-clickable:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+.back-top { position: fixed; right: 20px; bottom: 20px; z-index: 40; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line-strong); background: color-mix(in srgb, var(--bg2) 92%, transparent); color: var(--text); font-family: var(--mono); font-size: 11px; box-shadow: 0 10px 30px rgba(0,0,0,0.25); backdrop-filter: blur(8px); }
+.back-top:hover { border-color: var(--amber); color: var(--amber); }
 .notice { margin-top: 12px; padding: 12px 14px; border-radius: 10px; border: 1px solid color-mix(in srgb, var(--amber) 30%, transparent); background: color-mix(in srgb, var(--amber) 7%, transparent); color: var(--muted); font-size: 12px; line-height: 1.7; }
 .notice strong { color: var(--amber); }
 /* Local consoles */
