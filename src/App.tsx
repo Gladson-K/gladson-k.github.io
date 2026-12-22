@@ -608,6 +608,9 @@ function ProjectCard({ project: p, active, onOpen }: { project: Project; active:
 function ProjectModal({ project: p, onClose, onCopy, copied }: { project: Project; onClose: () => void; onCopy: (t: string, k: string) => void; copied: string }) {
   const demo = badgeForDemo(p);
   const safety = safetyBadge(p);
+  const repoName = p.fullName.split('/')[1] || p.name;
+  const pagesUrl = `https://${p.owner.toLowerCase()}.github.io/${repoName}/`;
+  const packageUrl = `https://github.com/${p.fullName}/pkgs/container/${repoName.toLowerCase()}`;
   return (
     <div className="modal-overlay" role="dialog" aria-modal="true" aria-label={p.title} onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
       <div className="modal">
@@ -643,8 +646,9 @@ function ProjectModal({ project: p, onClose, onCopy, copied }: { project: Projec
               <div className="cmd">{`git clone ${p.htmlUrl}.git\ncd ${p.name}\n# create a branch, make changes, run tests, then open a PR`}</div>
               <div className="modal-actions">
                 <a className="btn btn-primary" href={p.htmlUrl} target="_blank" rel="noreferrer">Source ↗</a>
+                <a className="btn" href={p.homepage || pagesUrl} target="_blank" rel="noreferrer">Project site ↗</a>
+                <a className="btn" href={packageUrl} target="_blank" rel="noreferrer">Packages ↗</a>
                 <a className="btn" href={`${p.htmlUrl}/issues`} target="_blank" rel="noreferrer">Discuss ↗</a>
-                <a className="btn" href={`${p.htmlUrl}/fork`} target="_blank" rel="noreferrer">Fork project ↗</a>
                 <a className="btn btn-amber" href={`${p.htmlUrl}/pulls`} target="_blank" rel="noreferrer">Contributions ↗</a>
               </div>
             </div>

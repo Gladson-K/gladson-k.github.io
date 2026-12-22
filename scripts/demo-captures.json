@@ -143,5 +143,43 @@
     "frameDelay": 350,
     "gifDelay": 140,
     "note": "Run: docker compose up --build in the edge-fit project. Upload only synthetic or public ONNX models."
+  },
+  "driftgate": {
+    "url": "http://127.0.0.1:5173",
+    "viewport": {
+      "width": 1360,
+      "height": 768
+    },
+    "initialWait": 2000,
+    "actions": [
+      {
+        "type": "wait",
+        "ms": 1000
+      }
+    ],
+    "frames": 20,
+    "frameDelay": 350,
+    "gifDelay": 140,
+    "scrollDuringCapture": 60,
+    "note": "Run: cd /mnt/d/Workspace_Glad/Projects/driftgate_dev_v1 && docker compose up --build. Uses local mock demo only."
+  },
+  "testasafe": {
+    "url": "http://127.0.0.1:8080",
+    "viewport": {
+      "width": 1360,
+      "height": 768
+    },
+    "initialWait": 2000,
+    "actions": [
+      {
+        "type": "wait",
+        "ms": 1000
+      }
+    ],
+    "frames": 20,
+    "frameDelay": 350,
+    "gifDelay": 140,
+    "scrollDuringCapture": 60,
+    "note": "Run: cd /mnt/d/Workspace_Glad/Projects/testasafe && docker compose up --build. Simulation only; synthetic targets/rule text."
   }
 }

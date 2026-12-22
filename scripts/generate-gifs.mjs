@@ -62,10 +62,12 @@ function frameSvg(project, sceneIndex, _totalScenes) {
   const lang = project.language || (project.stack || [])[0] || 'Project';
   const safety = project.safetyTier || 'standard';
   const demoLabel = project.demo?.label || 'Preview';
-  const scenes = ['SCOPE', 'USE CASES', 'DEMO', 'NEXT STEP'];
+  const scenes = ['SCOPE', 'USE CASES', 'RUN DEMO', 'LATEST CHANGE'];
   const scene = scenes[sceneIndex] || scenes[0];
+  const latest = project.latestCommit?.message ? `Latest: ${project.latestCommit.message}` : 'Latest: awaiting public update';
+  const latestMeta = project.latestCommit?.shortSha ? `${project.latestCommit.shortSha} · ${formatDate(project.latestCommit.committedAt)}` : (project.license ? `License: ${project.license}` : 'Source on GitHub');
 
-  const bullets = (sceneIndex === 0 ? (project.scope || []) : sceneIndex === 1 ? (project.useCases || []) : sceneIndex === 2 ? [project.demo?.label || 'Demo', project.demo?.note || '', `Command: ${project.demo?.command || ''}`] : ['Open the source, review the latest change, and pick a clear next step.', 'Use synthetic or public data for demos.', project.license ? `License: ${project.license}` : 'No license file detected yet.']).slice(0, 3);
+  const bullets = (sceneIndex === 0 ? (project.scope || []) : sceneIndex === 1 ? (project.useCases || []) : sceneIndex === 2 ? [project.demo?.label || 'Demo', `Command: ${project.demo?.command || 'See source README'}`, project.demo?.note || 'Use synthetic/public data only.'] : [latest, latestMeta, 'Open source, review the change, then run the local demo.']).slice(0, 3);
   const bulletCards = bullets.map((b, i) => {
     const lines = wrap(b, 58, 2);
     const y = 258 + i * 74;

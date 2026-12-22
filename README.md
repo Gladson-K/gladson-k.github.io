@@ -48,15 +48,28 @@ npm run validate:data
 
 `sync:github` refreshes public project metadata and the latest commit for each project. The scheduled workflow opens a pull request with updates.
 
-## Real demo GIF capture
+## Project preview GIFs
 
-For a running local app:
+Generate branded preview GIFs/posters for all projects (includes latest change + demo command scenes):
 
 ```bash
-node scripts/capture-demo.mjs edge-fit
+npm run gifs
 ```
 
-See `scripts/demo-captures.json`. Use synthetic or public demo data only.
+Capture a real running local app (synthetic/public data only):
+
+```bash
+npm run capture:demo -- driftgate
+npm run capture:demo -- testasafe
+```
+
+Capture a GitHub README/demo scroll preview (when no local GUI is running):
+
+```bash
+npm run capture:readme -- driftgate
+```
+
+Configs: `scripts/demo-captures.json`. Real captures overwrite `public/gifs/<slug>.gif`.
 
 ## Project structure
 
