@@ -1,0 +1,31 @@
+{
+  "slug": "termi-anime",
+  "repo": "Gladson-K/termi_anime",
+  "title": "termi anime",
+  "tagline": "A playful terminal pet companion for Ubuntu/Bash (and Zsh) that reacts to your commands with colorful pixel-art animals.",
+  "domain": "Software & ML",
+  "scope": [
+    "A playful terminal pet companion for Ubuntu/Bash (and Zsh) that reacts to your commands with colorful pixel-art animals.",
+    "Auto-generated project draft. Add a concise product summary and use cases."
+  ],
+  "useCases": [
+    "Understand the purpose and architecture of termi_anime.",
+    "Reuse or contribute to termi_anime through issues and pull requests."
+  ],
+  "stack": [
+    "Python"
+  ],
+  "demo": {
+    "type": "none",
+    "label": "Generated preview",
+    "command": "git clone https://github.com/Gladson-K/termi_anime.git",
+    "note": "No verified runnable demo metadata yet. A generated scope GIF is shown."
+  },
+  "contribute": {
+    "goodFirst": "https://github.com/Gladson-K/termi_anime/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22",
+    "guide": "https://github.com/Gladson-K/termi_anime/blob/main/AGENTS.md"
+  },
+  "safetyTier": "standard",
+  "featured": false,
+  "generated": true
+}

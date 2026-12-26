@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0f2a2a"/><stop offset="100%" stop-color="#0b1214"/></linearGradient>
+    <linearGradient id="glow" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#7dd3c7" stop-opacity="0.55"/><stop offset="100%" stop-color="#7dd3c7" stop-opacity="0"/></linearGradient>
+    <pattern id="grid" x="0" y="0" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#9bb7b8" stroke-opacity="0.07"/>
+    </pattern>
+  </defs>
+  <rect width="960" height="540" fill="url(#bg)"/>
+  <rect width="960" height="540" fill="url(#grid)"/>
+  <ellipse cx="760" cy="120" rx="260" ry="160" fill="#7dd3c7" fill-opacity="0.10"/>
+  <ellipse cx="180" cy="470" rx="260" ry="160" fill="#7dd3c7" fill-opacity="0.06"/>
+  <rect x="28" y="28" width="904" height="484" rx="22" fill="none" stroke="#9bb7b8" stroke-opacity="0.18"/>
+  <rect x="28" y="28" width="904" height="76" rx="22" fill="#0d1719" fill-opacity="0.58"/>
+  <rect x="28" y="78" width="904" height="26" fill="#0d1719" fill-opacity="0.58"/>
+  <text x="60" y="73" font-size="18" fill="#b7efe7" font-family="IBM Plex Mono, DejaVu Sans Mono, monospace" letter-spacing="1.6">GLADSON K. / PRODUCT PORTFOLIO</text>
+  <text x="900" y="73" text-anchor="end" font-size="13" fill="#93a6a8" font-family="IBM Plex Mono, DejaVu Sans Mono, monospace">SCOPE</text>
+  <rect x="60" y="124" width="360" height="4" rx="2" fill="url(#glow)"/>
+  <text x="60" y="176" font-size="40" font-weight="700" fill="#f2f7f7" font-family="Space Grotesk, DejaVu Sans, Arial, sans-serif">DriftGate</text>
+  <g transform="translate(60 204)"><rect x="0" y="0" width="144" height="32" rx="16" fill="#7dd3c7" fill-opacity="0.12" stroke="#7dd3c7" stroke-opacity="0.42"/>
+      <text x="72" y="20" text-anchor="middle" font-size="13" fill="#b7efe7" font-family="IBM Plex Mono, DejaVu Sans Mono, monospace" letter-spacing="0.8">EMBEDDED &amp; EDGE</text></g><g transform="translate(214 204)"><rect x="0" y="0" width="96" height="32" rx="16" fill="#7dd3c7" fill-opacity="0.12" stroke="#7dd3c7" stroke-opacity="0.42"/>
+      <text x="48" y="20" text-anchor="middle" font-size="13" fill="#b7efe7" font-family="IBM Plex Mono, DejaVu Sans Mono, monospace" letter-spacing="0.8">PYTHON</text></g><g transform="translate(320 204)"><rect x="0" y="0" width="184" height="32" rx="16" fill="#7dd3c7" fill-opacity="0.12" stroke="#7dd3c7" stroke-opacity="0.42"/>
+      <text x="92" y="20" text-anchor="middle" font-size="13" fill="#b7efe7" font-family="IBM Plex Mono, DejaVu Sans Mono, monospace" letter-spacing="0.8">LOCAL DOCKER UI DEMO</text></g><g transform="translate(514 204)"><rect x="0" y="0" width="144" height="32" rx="16" fill="#7dd3c7" fill-opacity="0.12" stroke="#7dd3c7" stroke-opacity="0.42"/>
+      <text x="72" y="20" text-anchor="middle" font-size="13" fill="#b7efe7" font-family="IBM Plex Mono, DejaVu Sans Mono, monospace" letter-spacing="0.8">SAFETY-ADVISORY</text></g>
+  <g transform="translate(60 258)">
+      <rect x="0" y="0" width="840" height="62" rx="12" fill="#0b1517" fill-opacity="0.72" stroke="#7dd3c7" stroke-opacity="0.18"/>
+      <circle cx="28" cy="31" r="13" fill="#7dd3c7" fill-opacity="0.14" stroke="#7dd3c7" stroke-opacity="0.45"/>
+      <text x="28" y="35" text-anchor="middle" font-size="11" fill="#b7efe7" font-family="IBM Plex Mono, DejaVu Sans Mono, monospace">01</text>
+      <text x="56" y="25" font-size="21" fill="#eef5f4" font-family="IBM Plex Sans, DejaVu Sans, Arial, sans-serif">Compares a reference robot policy against a deployed or</text>
+      <text x="56" y="49" font-size="19" fill="#aebcbc" font-family="IBM Plex Sans, DejaVu Sans, Arial, sans-serif">quantized policy on identical observations and scores…</text>
+    </g><g transform="translate(60 332)">
+      <rect x="0" y="0" width="840" height="62" rx="12" fill="#0b1517" fill-opacity="0.72" stroke="#7dd3c7" stroke-opacity="0.18"/>
+      <circle cx="28" cy="31" r="13" fill="#7dd3c7" fill-opacity="0.14" stroke="#7dd3c7" stroke-opacity="0.45"/>
+      <text x="28" y="35" text-anchor="middle" font-size="11" fill="#b7efe7" font-family="IBM Plex Mono, DejaVu Sans Mono, monospace">02</text>
+      <text x="56" y="25" font-size="21" fill="#eef5f4" font-family="IBM Plex Sans, DejaVu Sans, Arial, sans-serif">Attributes drift to likely submodules, calibrates</text>
+      <text x="56" y="49" font-size="19" fill="#aebcbc" font-family="IBM Plex Sans, DejaVu Sans, Arial, sans-serif">thresholds, and produces JSON and Markdown reports for…</text>
+    </g><g transform="translate(60 406)">
+      <rect x="0" y="0" width="840" height="62" rx="12" fill="#0b1517" fill-opacity="0.72" stroke="#7dd3c7" stroke-opacity="0.18"/>
+      <circle cx="28" cy="31" r="13" fill="#7dd3c7" fill-opacity="0.14" stroke="#7dd3c7" stroke-opacity="0.45"/>
+      <text x="28" y="35" text-anchor="middle" font-size="11" fill="#b7efe7" font-family="IBM Plex Mono, DejaVu Sans Mono, monospace">03</text>
+      <text x="56" y="25" font-size="21" fill="#eef5f4" font-family="IBM Plex Sans, DejaVu Sans, Arial, sans-serif">Runs as a CLI, Python workflow, or local Docker UI with</text>
+      <text x="56" y="49" font-size="19" fill="#aebcbc" font-family="IBM Plex Sans, DejaVu Sans, Arial, sans-serif">mock, ONNX, and command adapters.</text>
+    </g>
+  <text x="60" y="514" font-size="11" fill="#8ea2a4" font-family="IBM Plex Mono, DejaVu Sans Mono, monospace">SCOPE · USE CASES · DEMO · NEXT STEP</text>
+  <text x="900" y="514" text-anchor="end" font-size="11" fill="#8ea2a4" font-family="IBM Plex Mono, DejaVu Sans Mono, monospace">UPDATED 22 DEC 2026</text>
+  <rect x="704" y="500" width="30" height="4" rx="2" fill="#7dd3c7" opacity="1"/><rect x="750" y="500" width="18" height="4" rx="2" fill="#7f9496" opacity="0.45"/><rect x="796" y="500" width="18" height="4" rx="2" fill="#7f9496" opacity="0.45"/><rect x="842" y="500" width="18" height="4" rx="2" fill="#7f9496" opacity="0.45"/>
+</svg>
