@@ -170,8 +170,11 @@ async function main() {
     };
   });
 
+  // Optional slugs limit the run, e.g. `npm run gifs -- termi-anime`, so real captures are not overwritten.
+  const only = new Set(process.argv.slice(2));
   let made = 0;
   for (const p of projects) {
+    if (only.size && !only.has(p.slug)) continue;
     const gifPath = path.join(outGifDir, `${p.slug}.gif`);
     const posterPath = path.join(outPosterDir, `${p.slug}.svg`);
     await writeGif(p, gifPath);

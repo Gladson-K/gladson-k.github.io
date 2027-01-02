@@ -13,6 +13,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "sync:github": "node scripts/sync-github.mjs",
+    "sync:coding": "node scripts/sync-coding.mjs",
     "validate:data": "node scripts/validate-data.mjs",
     "gifs": "node scripts/generate-gifs.mjs",
     "validate:gifs": "node scripts/validate-gifs.mjs",

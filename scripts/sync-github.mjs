@@ -35,6 +35,24 @@ async function fetchAllStarred() {
   return items;
 }
 
+// Curated projects appear on the site even when they are not starred, so they need metadata too.
+async function fetchUnstarredCurated(starred) {
+  const known = new Set(starred.map(r => r.full_name.toLowerCase()));
+  const files = (await fs.readdir(CURATED_DIR)).filter(f => f.endsWith('.json'));
+  const extra = [];
+  for (const file of files) {
+    const { repo } = JSON.parse(await fs.readFile(path.join(CURATED_DIR, file), 'utf8'));
+    if (known.has(repo.toLowerCase())) continue;
+    try {
+      const data = await fetchJSON(`https://api.github.com/repos/${repo}`);
+      if (!data.private) extra.push(data);
+    } catch (err) {
+      console.warn(`Skipping curated repo ${repo}: ${err.message}`);
+    }
+  }
+  return extra;
+}
+
 async function fetchLatestCommit(repo) {
   if (!repo.defaultBranch) return null;
   try {
@@ -132,16 +150,15 @@ async function main() {
   let starred;
   try {
     starred = await fetchAllStarred();
-    console.log(`Fetched ${starred.length} public repos for ${USER}`);
+    const extra = await fetchUnstarredCurated(starred);
+    console.log(`Fetched ${starred.length} starred and ${extra.length} curated public repos for ${USER}`);
+    starred.push(...extra);
   } catch (err) {
-    console.warn(`GitHub fetch failed (${err.message}). Using existing src/data/github.json if present.`);
-    try {
-      const existing = JSON.parse(await fs.readFile(DATA_PATH, 'utf8'));
-      starred = existing.repos || [];
-      if (!starred.length) throw err;
-    } catch {
-      throw err;
-    }
+    // Saved data is already normalized, so leave it untouched.
+    const existing = JSON.parse(await fs.readFile(DATA_PATH, 'utf8').catch(() => '{}'));
+    if (!existing.repos?.length) throw err;
+    console.warn(`GitHub fetch failed (${err.message}). Keeping existing src/data/github.json.`);
+    return;
   }
 
   const baseRepos = starred.map(r => ({

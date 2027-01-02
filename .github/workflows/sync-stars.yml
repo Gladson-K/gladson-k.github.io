@@ -25,6 +25,7 @@ jobs:
           GITHUB_USER: Gladson-K
         run: |
           npm run sync:github
+          npm run sync:coding
           npm run gifs
           npm run validate:data
           npm run validate:gifs
@@ -36,6 +37,7 @@ jobs:
           body: |
             Automated sync from GitHub starred repositories.
             - Updates `src/data/github.json`
+            - Updates LeetCode and Codeforces stats in `src/data/coding.json`
             - Adds curated stub JSON for any newly starred repo
             - Generates missing GIF/poster previews
             Please review curated scope/use-cases before merging.

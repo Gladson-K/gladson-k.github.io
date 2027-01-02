@@ -1,0 +1,30 @@
+{
+  "slug": "termi-anime",
+  "repo": "Gladson-K/termi_anime",
+  "title": "termi-anime",
+  "tagline": "A pixel-art terminal pet that runs, flies, or trips depending on how your last command went.",
+  "domain": "Products & Interaction",
+  "scope": [
+    "Hooks into Bash, Zsh, and PowerShell to animate one of eight pets when a command starts, succeeds, or fails.",
+    "Includes a full-screen terminal GUI with per-pet habitats, movement, and locally synthesized sounds.",
+    "Stays on the machine: no telemetry and no network egress, and the shell hook can be removed with one command."
+  ],
+  "useCases": [
+    "Get a visible success or failure cue without reading the exit code.",
+    "Make long terminal sessions friendlier for learners and demos.",
+    "Study a cross-shell hook that never blocks the prompt."
+  ],
+  "stack": ["Python", "Bash", "Zsh", "PowerShell"],
+  "demo": {
+    "type": "local",
+    "label": "Terminal demo",
+    "command": "python3 -m termi_anime demo",
+    "note": "Run from the repository root to see every mood and color. Installing the shell hook is optional and reversible."
+  },
+  "contribute": {
+    "goodFirst": "https://github.com/Gladson-K/termi_anime/issues",
+    "guide": "https://github.com/Gladson-K/termi_anime/blob/main/README.md"
+  },
+  "safetyTier": "standard",
+  "featured": true
+}

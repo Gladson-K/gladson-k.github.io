@@ -1,0 +1,48 @@
+{
+  "leetcode": {
+    "handle": "gladson_k",
+    "solved": 34,
+    "easy": 8,
+    "medium": 20,
+    "hard": 6,
+    "activeDays": 13,
+    "languages": [
+      "C++"
+    ],
+    "topics": [
+      {
+        "name": "Array",
+        "solved": 17
+      },
+      {
+        "name": "Two Pointers",
+        "solved": 9
+      },
+      {
+        "name": "String",
+        "solved": 8
+      },
+      {
+        "name": "Math",
+        "solved": 6
+      },
+      {
+        "name": "Backtracking",
+        "solved": 5
+      },
+      {
+        "name": "Hash Table",
+        "solved": 5
+      }
+    ],
+    "updatedAt": "2027-01-02T15:33:20.440Z"
+  },
+  "codeforces": {
+    "handle": "gladson-k",
+    "rating": null,
+    "rank": null,
+    "solved": 0,
+    "contests": 0,
+    "updatedAt": "2027-01-02T15:33:22.483Z"
+  }
+}

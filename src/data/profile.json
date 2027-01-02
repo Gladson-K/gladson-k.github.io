@@ -1,0 +1,35 @@
+{
+  "source": "https://www.linkedin.com/in/gladson-k-108361224",
+  "checkedAt": "2027-01-02",
+  "links": [
+    { "label": "LinkedIn", "handle": "gladson-k-108361224", "url": "https://www.linkedin.com/in/gladson-k-108361224" },
+    { "label": "GitHub", "handle": "Gladson-K", "url": "https://github.com/Gladson-K" },
+    { "label": "LeetCode", "handle": "gladson_k", "url": "https://leetcode.com/u/gladson_k/" },
+    { "label": "Codeforces", "handle": "gladson-k", "url": "https://codeforces.com/profile/gladson-k" }
+  ],
+  "certifications": [
+    { "name": "AMD ROCm Certified Associate", "issuer": "AMD AI Academy", "issued": "Dec 2026", "url": "https://www.linkedin.com/posts/gladson-k-108361224_amd-rocm-certified-associate-activity-7538970136435642369-eNgD", "linkLabel": "Announcement" },
+    { "name": "AI Governance: A Complete Guide for Professionals", "issuer": "Udemy", "issued": "Nov 2026", "url": "https://ude.my/UC-3d930220-2032-4e0d-858d-06f0ea5a9878", "linkLabel": "Certificate" },
+    { "name": "ROS2 Jazzy: Complete Robotics Developer Course", "issuer": "Udemy", "issued": "Nov 2026", "url": "https://www.udemy.com/certificate/UC-4197290e-5d87-43ab-9e94-a1be99cf2001/", "linkLabel": "Certificate" },
+    { "name": "Linux Device Driver Programming using Beaglebone Black", "issuer": "Udemy", "issued": "Jun 2026", "url": "https://ude.my/UC-06ed9d05-3fc2-492a-b889-470becd0ba66", "linkLabel": "Certificate" },
+    { "name": "Applied Accelerated Artificial Intelligence", "issuer": "NPTEL", "issued": "Nov 2023" },
+    { "name": "Deep Learning", "issuer": "NPTEL", "issued": "Nov 2023" },
+    { "name": "Introduction to Packet Tracer", "issuer": "Cisco Networking Academy", "issued": "May 2023" },
+    { "name": "Networking Essentials", "issuer": "Cisco Networking Academy", "issued": "May 2023" },
+    { "name": "What is Data Science", "issuer": "IBM", "issued": "Nov 2021" },
+    { "name": "Introduction to Biomedical Engineering", "issuer": "Peter the Great St. Petersburg Polytechnic University" }
+  ],
+  "background": [
+    { "title": "MulticoreWare Inc", "period": "Current", "detail": "Coimbatore, Tamil Nadu" },
+    { "title": "Thiagarajar College of Engineering", "period": "2021 – 2025", "detail": "B.E. (Hons) in Electronics and Communication, CGPA 8.53" },
+    { "title": "National Cadet Corps, Army", "period": "Dec 2021 – May 2024", "detail": "Promoted to Sergeant at Thiagarajar College of Engineering" },
+    { "title": "National Cadet Corps, Navy", "period": "Aug 2016 – Jun 2021", "detail": "Certificate A with an A grade at St. Mary's Higher Secondary School" },
+    { "title": "DST INSPIRE science camp", "period": "Jan – Feb 2020", "detail": "The American College, Madurai" }
+  ],
+  "otherWork": [
+    { "title": "Real-time robotics simulation for an SDK", "period": "Aug 2026 – present", "detail": "ROS2 Jazzy and Open 3D Engine" },
+    { "title": "Vision language model optimization", "period": "Jul – Aug 2026", "detail": "Onboarding models in Qualcomm AI Hub" },
+    { "title": "BEVFormer optimization and real-time inference", "period": "Dec 2025 – Jun 2026", "detail": "C2C protocol on a Linux and QNX setup" },
+    { "title": "Device driver automation environment", "period": "Feb – Sep 2025", "detail": "AI-assisted driver development for an embedded SDK" }
+  ]
+}

@@ -1,10 +1,13 @@
 import { useEffect, useMemo, useState } from 'react';
 import { projects, githubMeta, domains as allDomains, languages as allLanguages, formatDateLabel } from './lib/projects';
 import consolesData from './data/consoles.json';
+import profile from './data/profile.json';
+import { SignalBench } from './components/SignalBench';
+import { TrackRecord } from './components/TrackRecord';
 import type { Project } from './lib/types';
 
-type View = 'overview' | 'grid' | 'timeline' | 'table';
-type Sort = 'featured' | 'updated' | 'name';
+type View = 'grid' | 'timeline' | 'table';
+type Sort = 'featured' | 'updated' | 'stars' | 'name';
 type Console = { repo: string; name: string; port: number; stack: string; command?: string };
 
 const consoles = consolesData as Console[];
@@ -33,7 +36,7 @@ const DOMAIN_COLORS: Record<string, string> = {
   'Health & Bioscience': 'var(--domain-health)',
   'Software & ML': 'var(--domain-software)',
 };
-const VIEW_LABELS: Record<View, string> = { overview: 'Map', grid: 'Cards', timeline: 'Updates', table: 'Index' };
+const VIEW_LABELS: Record<View, string> = { grid: 'Cards', timeline: 'Updates', table: 'Index' };
 const colorFor = (d: string) => DOMAIN_COLORS[d] || 'var(--domain-embedded)';
 const commitDate = (p: Project) => p.latestCommit?.committedAt || p.pushedAt || p.updatedAt;
 const commitMessage = (p: Project) => p.latestCommit?.message || 'Awaiting the next public update';
@@ -80,7 +83,7 @@ function safetyBadge(p: Project) {
 export default function App() {
   const { theme, toggle } = useTheme();
   const visits = useVisitCounter();
-  const [view, setView] = useState<View>('overview');
+  const [view, setView] = useState<View>('grid');
   const [q, setQ] = useState('');
   const [domain, setDomain] = useState('all');
   const [lang, setLang] = useState('all');
@@ -144,7 +147,8 @@ export default function App() {
     });
     list = [...list].sort((a,b) => {
       if (sort === 'name') return a.title.localeCompare(b.title);
-      if (sort === 'updated') return +new Date(commitDate(b)) - +new Date(commitDate(a));
+      if (sort === 'stars' && a.stars !== b.stars) return b.stars - a.stars;
+      if (sort === 'updated' || sort === 'stars') return +new Date(commitDate(b)) - +new Date(commitDate(a));
       const af = a.featured ? 1 : 0, bf = b.featured ? 1 : 0;
       if (af !== bf) return bf - af;
       return +new Date(commitDate(b)) - +new Date(commitDate(a));
@@ -153,7 +157,6 @@ export default function App() {
   }, [q, domain, lang, demo, sort, featuredOnly]);
 
   const demoReadyCount = useMemo(() => projects.filter(p => p.demo.type !== 'none').length, []);
-  const latestShip = useMemo(() => [...projects].sort((a,b) => +new Date(commitDate(b)) - +new Date(commitDate(a)))[0], []);
   const resetFilters = () => { setQ(''); setDomain('all'); setLang('all'); setDemo('all'); setSort('featured'); setFeaturedOnly(false); };
   const open = (p: Project) => { setActive(p); window.location.hash = `#/project/${p.slug}`; };
   const close = () => { setActive(null); if (window.location.hash.startsWith('#/project/') || window.location.hash.startsWith('#/repo/')) window.location.hash = '#/'; };
@@ -168,13 +171,13 @@ export default function App() {
         <div className="shell topbar-inner">
           <a className="brand" href="#/" onClick={(e) => { e.preventDefault(); close(); window.scrollTo({top:0,behavior:'smooth'}); }}>
             <span className="brand-mark">GLADSON K.</span>
-            <span className="brand-sub">product portfolio</span>
+            <span className="brand-sub">edge AI and embedded</span>
           </a>
           <nav className="nav" aria-label="Primary">
-            <a href="#overview" className={view==='overview'?'active':''} onClick={() => setView('overview')}>Overview</a>
             <a href="#work" className={view==='grid'?'active':''} onClick={() => setView('grid')}>Work</a>
             <a href="#updates" className={view==='timeline'?'active':''} onClick={() => setView('timeline')}>Updates</a>
             <a href="#index" className={view==='table'?'active':''} onClick={() => setView('table')}>Index</a>
+            <a href="#record">Certifications</a>
             <a href="#demos" onClick={(e) => { e.preventDefault(); document.getElementById('demos')?.scrollIntoView({behavior:'smooth'}); }}>Demos</a>
             <a href="#review" onClick={(e) => { e.preventDefault(); document.getElementById('review')?.scrollIntoView({behavior:'smooth'}); }}>Review</a>
             <a href="https://github.com/Gladson-K" target="_blank" rel="noreferrer">GitHub ↗</a>
@@ -189,43 +192,27 @@ export default function App() {
       <main id="main" className="shell">
         <section className="hero">
           <div>
-            <div className="eyebrow">Product engineering portfolio</div>
-            <h1>Build. Measure. <span className="accent">Ship.</span></h1>
+            <h1>From raw signal to <span className="accent">running silicon.</span></h1>
             <p className="hero-lead">
-              I turn complex engineering ideas into useful products — from embedded systems and signal research to
-              edge-AI tooling. This page is built for teams that value working demos, clear evidence, and a practical
-              next step.
+              I'm Gladson, an electronics engineer at MulticoreWare. I build edge AI, robotics, and embedded tools,
+              and publish them as working projects you can run yourself.
             </p>
             <div className="hero-actions">
-              <a className="btn btn-primary" href="#overview" onClick={() => { setView('overview'); document.getElementById('overview')?.scrollIntoView({behavior:'smooth'}); }}>Explore selected work</a>
-              <a className="btn btn-amber" href="#review" onClick={(e) => { e.preventDefault(); document.getElementById('review')?.scrollIntoView({behavior:'smooth'}); }}>Request a review</a>
-              <a className="btn" href="https://github.com/Gladson-K" target="_blank" rel="noreferrer">GitHub profile ↗</a>
+              <a className="btn btn-primary" href="#work">See the projects</a>
+              <a className="btn" href="#record">View certifications</a>
             </div>
           </div>
-          <div className="hero-stats" aria-label="Portfolio highlights">
-            <div className="stat"><div className="stat-value">{demoReadyCount}<span>ready</span></div><div className="stat-label">Projects with a runnable demo, local app, or live preview path.</div></div>
-            <div className="stat"><div className="stat-value">Edge</div><div className="stat-label">Quantization, deployment analysis, and hardware-aware tooling.</div></div>
-            <div className="stat stat-clickable" role="button" tabIndex={0} onClick={() => latestShip && open(latestShip)} onKeyDown={e => { if ((e.key === 'Enter' || e.key === ' ') && latestShip) { e.preventDefault(); open(latestShip); } }}>
-              <div className="stat-value">Latest</div>
-              <div className="stat-label">{latestShip ? <><strong>{latestShip.title}</strong> · {commitMeta(latestShip)}</> : 'Latest public change across the portfolio.'}</div>
-            </div>
-            <div className="stat"><div className="stat-value">{visits}<span>visits</span></div><div className="stat-label">Profile visits counted locally in this browser.</div></div>
-          </div>
+          <ul className="profile-links" aria-label="Profiles">
+            {profile.links.map(l => (
+              <li key={l.label}><a href={l.url} target="_blank" rel="noreferrer"><strong>{l.label}</strong><span>{l.handle}</span><i aria-hidden="true">↗</i></a></li>
+            ))}
+          </ul>
         </section>
 
-        <section className="audience-band" aria-label="Who this portfolio is for">
-          <div className="audience-intro">
-            <div className="eyebrow">Built for</div>
-            <h2>Teams that need working evidence, not just slides.</h2>
-          </div>
-          <div className="audience-grid">
-            <article className="audience-card"><h3>Engineering teams</h3><p>Embedded systems, firmware, product architecture, and edge deployment reviews.</p></article>
-            <article className="audience-card"><h3>Research teams</h3><p>Signal-processing prototypes, model studies, and reproducible experiment tooling.</p></article>
-            <article className="audience-card"><h3>Product &amp; ML teams</h3><p>Quantization analysis, model readiness, technical due diligence, and release planning.</p></article>
-            <article className="audience-card"><h3>Hiring managers</h3><p>Fast project context, source links, demos, and the latest public change for each project.</p></article>
-          </div>
-        </section>
+        <SignalBench projects={projects} domain={domain} onDomain={setDomain} onOpen={open} />
 
+        {/* Keeps the sticky filters within the project list */}
+        <div>
         <section className="controls" aria-label="Filters">
           <div className="controls-row">
             <div className="field">
@@ -259,13 +246,14 @@ export default function App() {
               <select id="sort" className="input" value={sort} onChange={e => setSort(e.target.value as Sort)}>
                 <option value="featured">Featured</option>
                 <option value="updated">Recently updated</option>
+                <option value="stars">Most starred</option>
                 <option value="name">Name</option>
               </select>
             </div>
             <div className="field">
               <label>View</label>
               <div className="view-toggle" role="tablist" aria-label="View mode">
-                {(['overview','grid','timeline','table'] as View[]).map(v => (
+                {(['grid','timeline','table'] as View[]).map(v => (
                   <button key={v} role="tab" aria-selected={view===v} className={view===v?'active':''} onClick={() => setView(v)}>{VIEW_LABELS[v]}</button>
                 ))}
               </div>
@@ -289,25 +277,6 @@ export default function App() {
             </div>
           )}
         </section>
-
-        {view === 'overview' && (
-          <section id="overview" className="observatory" aria-label="Project map">
-            <div className="map-panel">
-              <div className="map-head">
-                <div>
-                  <p className="panel-title"><strong>Project map</strong> / click a node to inspect</p>
-                </div>
-                <div className="map-legend">
-                  {allDomains.map(d => <span key={d} className="legend-item"><span className="dot" style={{color:colorFor(d), background:colorFor(d)}}></span>{d}</span>)}
-                </div>
-              </div>
-              <ProjectMap projects={filtered.length ? filtered : projects} active={active} onSelect={open} />
-            </div>
-            <div className="focus-panel">
-              {active ? <Focus project={active} onOpen={() => open(active)} /> : <Focus project={(filtered[0] || projects[0])} onOpen={() => open(filtered[0] || projects[0])} />}
-            </div>
-          </section>
-        )}
 
         <section id="work" aria-label="Selected work">
           <div className="section-head">
@@ -366,13 +335,11 @@ export default function App() {
               ))}
             </div>
           )}
-
-          {view === 'overview' && (
-            <div className="grid">
-              {filtered.map(p => <ProjectCard key={p.slug} project={p} active={active?.slug === p.slug} onOpen={open} />)}
-            </div>
-          )}
         </section>
+
+        </div>
+
+        <TrackRecord />
 
         <section id="demos" className="consoles-band" aria-label="Local demos">
           <div className="section-head" style={{marginTop:0}}>
@@ -402,6 +369,19 @@ export default function App() {
                 </article>
               );
             })}
+          </div>
+        </section>
+
+        <section className="audience-band" aria-label="Who this portfolio is for">
+          <div className="audience-intro">
+            <div className="eyebrow">Built for</div>
+            <h2>Teams that need working evidence, not just slides.</h2>
+          </div>
+          <div className="audience-grid">
+            <article className="audience-card"><h3>Engineering teams</h3><p>Embedded systems, firmware, product architecture, and edge deployment reviews.</p></article>
+            <article className="audience-card"><h3>Research teams</h3><p>Signal-processing prototypes, model studies, and reproducible experiment tooling.</p></article>
+            <article className="audience-card"><h3>Product &amp; ML teams</h3><p>Quantization analysis, model readiness, technical due diligence, and release planning.</p></article>
+            <article className="audience-card"><h3>Hiring managers</h3><p>Fast project context, source links, demos, and the latest public change for each project.</p></article>
           </div>
         </section>
 
@@ -438,7 +418,7 @@ export default function App() {
             </div>
           </div>
           <div className="steps">
-            <div className="step"><span className="step-n">01</span><div className="step-text"><strong>Choose a project.</strong> Use search, focus filters, or the project map to find work that matches your stack.</div></div>
+            <div className="step"><span className="step-n">01</span><div className="step-text"><strong>Choose a project.</strong> Use search, focus filters, or the channels at the top to find work that matches your stack.</div></div>
             <div className="step"><span className="step-n">02</span><div className="step-text"><strong>Run the demo.</strong> Copy the local command from the project details. Use only synthetic or public data.</div></div>
             <div className="step"><span className="step-n">03</span><div className="step-text"><strong>Review the latest change.</strong> Check the newest commit before suggesting or making an update.</div></div>
             <div className="step"><span className="step-n">04</span><div className="step-text"><strong>Open a pull request.</strong> Include what changed, how you tested it, and any safety or privacy impact.</div></div>
@@ -465,115 +445,6 @@ export default function App() {
   );
 }
 
-function ProjectMap({ projects: list, active, onSelect }: { projects: Project[]; active: Project | null; onSelect: (p: Project) => void }) {
-  const W = 1200, H = 620, cx = 600, cy = 310;
-  const byDomain = new Map<string, Project[]>();
-  for (const p of list) { const arr = byDomain.get(p.domain) || []; arr.push(p); byDomain.set(p.domain, arr); }
-  const domainEntries = Array.from(byDomain.entries());
-  const domainAngles = new Map<string, number>();
-  domainEntries.forEach(([d], i) => domainAngles.set(d, (i / Math.max(domainEntries.length, 1)) * Math.PI * 2 - Math.PI / 2));
-
-  const nodes = list.map((p) => {
-    const dAngle = domainAngles.get(p.domain) ?? 0;
-    const group = byDomain.get(p.domain) || [p];
-    const idx = group.indexOf(p);
-    const spread = Math.min(0.7, group.length * 0.16);
-    const offset = group.length === 1 ? 0 : (idx - (group.length - 1) / 2) * (spread / Math.max(group.length - 1, 1));
-    const angle = dAngle + offset;
-    const ring = 150 + (idx % 3) * 68;
-    const r = Math.max(8, Math.min(16, 9 + (p.featured ? 4 : 0)));
-    return { p, x: cx + Math.cos(angle) * ring, y: cy + Math.sin(angle) * ring * 0.72, r, color: colorFor(p.domain) };
-  });
-
-  const links: Array<{x1:number;y1:number;x2:number;y2:number}> = [];
-  for (let i=0;i<nodes.length;i++) {
-    for (let j=i+1;j<nodes.length;j++) {
-      const a=nodes[i], b=nodes[j];
-      const sameDomain = a.p.domain === b.p.domain;
-      const sameLang = a.p.language && a.p.language === b.p.language;
-      if (sameDomain || sameLang) links.push({x1:a.x,y1:a.y,x2:b.x,y2:b.y});
-    }
-  }
-
-  return (
-    <div className="map-canvas">
-      <svg className="map-svg" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Project relationship map">
-        <defs>
-          <radialGradient id="coreGlow"><stop offset="0%" stopColor="var(--amber)" stopOpacity="0.9"/><stop offset="100%" stopColor="var(--amber)" stopOpacity="0"/></radialGradient>
-          <filter id="glow"><feGaussianBlur stdDeviation="2.5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-        </defs>
-        <ellipse className="orbit" cx={cx} cy={cy} rx="180" ry="130" />
-        <ellipse className="orbit" cx={cx} cy={cy} rx="300" ry="215" />
-        <ellipse className="orbit" cx={cx} cy={cy} rx="430" ry="290" />
-        {domainEntries.map(([d]) => {
-          const a = domainAngles.get(d) ?? 0;
-          const x = cx + Math.cos(a) * 470;
-          const y = cy + Math.sin(a) * 320 * 0.72;
-          return <text key={d} className="orbit-label" x={x} y={y} textAnchor="middle">{d.replace(' & ', ' / ')}</text>;
-        })}
-        {links.map((l, i) => <line key={i} className="link-line" x1={l.x1} y1={l.y1} x2={l.x2} y2={l.y2} />)}
-        <circle cx={cx} cy={cy} r="42" fill="url(#coreGlow)" opacity="0.35" />
-        <circle cx={cx} cy={cy} r="7" fill="var(--amber)" filter="url(#glow)" />
-        <circle cx={cx} cy={cy} r="18" fill="none" stroke="var(--amber)" strokeOpacity="0.35" />
-        <text x={cx} y={cy+34} textAnchor="middle" className="map-center-label">GLADSON K.</text>
-        {nodes.map(({p,x,y,r,color}) => {
-          const isActive = active?.slug === p.slug;
-          return (
-            <g key={p.slug} className={`node ${isActive ? 'active' : ''}`} transform={`translate(${x},${y})`} onClick={() => onSelect(p)} onKeyDown={(e) => { if (e.key==='Enter' || e.key===' ') { e.preventDefault(); onSelect(p); } }} tabIndex={0} role="button" aria-label={`Open ${p.title}`}>
-              {isActive && <circle className="pulse" r={r + 10} style={{color}} />}
-              <circle className="core" r={r} fill={color} fillOpacity={isActive ? 0.28 : 0.16} stroke={color} />
-              {p.featured && <circle className="ring" r={r + 4} />}
-              <circle r={Math.max(2.5, r*0.28)} fill={color} />
-              <text x={r + 8} y={4}>{p.title.length > 22 ? p.title.slice(0, 20) + '…' : p.title}</text>
-            </g>
-          );
-        })}
-      </svg>
-      <div className="map-note">Tip: press <span className="mono">/</span> to search · click a node or card · <span className="mono">Esc</span> closes details</div>
-    </div>
-  );
-}
-
-function Focus({ project: p, onOpen }: { project: Project; onOpen: () => void }) {
-  const demo = badgeForDemo(p);
-  const safety = safetyBadge(p);
-  return (
-    <>
-      <div className="focus-kicker">Selected project</div>
-      <h2 className="focus-title">{p.title}</h2>
-      <p className="focus-tagline">{p.tagline}</p>
-      <div className="badges">
-        <span className="badge teal">{p.domain}</span>
-        <span className={demo.cls}>{demo.text}</span>
-        <span className="badge">{p.language}</span>
-        {p.license ? <span className="badge">{p.license}</span> : <span className="badge rose">No license</span>}
-        {safety && <span className={safety.cls}>{safety.text}</span>}
-      </div>
-      <img className="focus-gif" src={p.gif} alt={`${p.title} demo preview`} loading="lazy" />
-      <div className="commit-card">
-        <span className="commit-dot" aria-hidden="true" />
-        <div>
-          <div className="commit-label">Latest change</div>
-          <div className="commit-message">{commitMessage(p)}</div>
-          <div className="commit-meta">{commitMeta(p)}</div>
-        </div>
-      </div>
-      <div className="focus-section">
-        <h3>Scope</h3>
-        <ul className="focus-list">{p.scope.slice(0,3).map((s,i)=><li key={i}>{s}</li>)}</ul>
-      </div>
-      <div className="focus-section">
-        <h3>Run / demo</h3>
-        <div className="cmd">{p.demo.command}</div>
-      </div>
-      <div className="focus-actions">
-        <button className="btn btn-primary" onClick={onOpen}>Open full details</button>
-        <a className="btn" href={p.htmlUrl} target="_blank" rel="noreferrer">Source ↗</a>
-      </div>
-    </>
-  );
-}
-
 function ProjectCard({ project: p, active, onOpen }: { project: Project; active: boolean; onOpen: (p: Project) => void }) {
   const demo = badgeForDemo(p);
   const safety = safetyBadge(p);
@@ -588,6 +459,7 @@ function ProjectCard({ project: p, active, onOpen }: { project: Project; active:
           <div className="card-domain" style={{color:colorFor(p.domain)}}>{p.domain}</div>
           <div className="card-top">
             <h3 className="card-title">{p.title}</h3>
+            {p.stars > 0 && <span className="card-stars" aria-label={`${p.stars} GitHub ${p.stars === 1 ? 'star' : 'stars'}`}>★ {p.stars}</span>}
           </div>
         </div>
         <p className="card-tagline">{p.tagline}</p>

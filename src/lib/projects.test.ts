@@ -12,6 +12,8 @@ describe('projects', () => {
     expect(slugs.has('edge-fit')).toBe(true);
     expect(slugs.has('driftgate')).toBe(true);
     expect(slugs.has('testasafe')).toBe(true);
+    expect(slugs.has('termi-anime')).toBe(true);
+    expect(slugs.has('palimpzest')).toBe(true);
   });
 
   it('has required display fields', () => {

@@ -1,0 +1,30 @@
+{
+  "slug": "palimpzest",
+  "repo": "Gladson-K/palimpzest",
+  "title": "Palimpsest",
+  "tagline": "A tamper-evident, append-only event journal built so old data stays readable across releases.",
+  "domain": "Engineering Systems",
+  "scope": [
+    "Chains records with SHA-256 so edits, deletions, and reordering are detected, with optional HMAC seals for truncation.",
+    "Evolves record schemas through upcasters and migrates older journal formats with a backup and an atomic swap.",
+    "Uses only the Python standard library and tests every release against every other in an upgrade matrix."
+  ],
+  "useCases": [
+    "Keep an audit trail whose history can be verified later.",
+    "Evolve an event schema without rewriting old records.",
+    "Check a journal's health, then repair or migrate it from the command line."
+  ],
+  "stack": ["Python", "CLI", "Docker"],
+  "demo": {
+    "type": "compose",
+    "label": "Docker test run",
+    "command": "docker compose run --rm test-v1_4_0",
+    "note": "Runs the v1.4.0 test suite in a container using synthetic fixtures."
+  },
+  "contribute": {
+    "goodFirst": "https://github.com/Gladson-K/palimpzest/issues",
+    "guide": "https://github.com/Gladson-K/palimpzest/blob/main/README.md"
+  },
+  "safetyTier": "standard",
+  "featured": true
+}

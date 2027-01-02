@@ -32,6 +32,8 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_USER: Gladson-K
+      - name: Sync coding profile stats
+        run: npm run sync:coding
       - name: Validate data and assets
         run: npm run validate:data && npm run validate:gifs
       - name: Build

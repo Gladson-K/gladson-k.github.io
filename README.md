@@ -5,7 +5,9 @@ A responsive product portfolio focused on engineering, research, and edge-AI wor
 ## What it includes
 
 - Product-first project summaries for a technical audience
-- Project map, card, update, and index views
+- Signal bench: every project as a pulse on its focus-area channel
+- Card, update, and index views
+- Certifications, background, and coding profile stats
 - Local Docker demo commands
 - Latest commit metadata synced from GitHub
 - Dark and light themes with accessible contrast
@@ -42,11 +44,12 @@ Open http://127.0.0.1:8080.
 
 ```bash
 GITHUB_TOKEN="$(gh auth token)" npm run sync:github
+npm run sync:coding
 npm run gifs
 npm run validate:data
 ```
 
-`sync:github` refreshes public project metadata and the latest commit for each project. The scheduled workflow opens a pull request with updates.
+`sync:github` refreshes public project metadata and the latest commit for each project. Projects come from starred repositories plus any repository with a file in `src/content/projects`. `sync:coding` refreshes public LeetCode and Codeforces stats and keeps the saved data if either site is unavailable. The scheduled workflow opens a pull request with updates.
 
 ## Project preview GIFs
 
@@ -74,6 +77,8 @@ Configs: `scripts/demo-captures.json`. Real captures overwrite `public/gifs/<slu
 ## Project structure
 
 - `src/data/github.json` — public project metadata and latest commit
+- `src/data/profile.json` — certifications, background, and profile links (edit by hand when LinkedIn changes)
+- `src/data/coding.json` — LeetCode and Codeforces stats
 - `src/content/projects/*.json` — curated product summaries
 - `scripts/sync-github.mjs` — metadata sync
 - `scripts/generate-gifs.mjs` — project preview GIFs and posters
